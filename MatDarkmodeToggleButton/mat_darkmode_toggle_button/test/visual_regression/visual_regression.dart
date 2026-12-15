@@ -92,6 +92,7 @@ class _DemoPage extends StatelessWidget {
     return MatDarkmodeScope(
       controller: controller,
       builder: (BuildContext context, ThemeMode mode) => MaterialApp(
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatDarkmodeToggleButtonLocalizations.delegate],
         debugShowCheckedModeBanner: false,
         theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue), fontFamily: 'Roboto'),
         darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue, brightness: Brightness.dark), fontFamily: 'Roboto'),

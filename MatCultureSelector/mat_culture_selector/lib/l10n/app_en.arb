@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "label": "Culture",
+  "@label": {
+    "description": "The label of the culture-selector."
+  }
+}

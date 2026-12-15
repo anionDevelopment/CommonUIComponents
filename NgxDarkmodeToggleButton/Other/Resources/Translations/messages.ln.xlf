@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en-US" trgLang="ln">
+  <file id="ngi18n" original="ng.template">
+    <unit id="NgxDarkmodeToggleButton.ariaLabel">
+      <notes>
+        <note category="location">src/lib/ngx-darkmode-toggle-button.component.ts:28</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Color scheme</source>
+        <target>Color scheme</target>
+      </segment>
+    </unit>
+    <unit id="NgxDarkmodeToggleButton.lightLabel">
+      <notes>
+        <note category="location">src/lib/ngx-darkmode-toggle-button.component.ts:31</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Light</source>
+        <target>Light</target>
+      </segment>
+    </unit>
+    <unit id="NgxDarkmodeToggleButton.systemLabel">
+      <notes>
+        <note category="location">src/lib/ngx-darkmode-toggle-button.component.ts:34</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>System</source>
+        <target>System</target>
+      </segment>
+    </unit>
+    <unit id="NgxDarkmodeToggleButton.darkLabel">
+      <notes>
+        <note category="location">src/lib/ngx-darkmode-toggle-button.component.ts:37</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Dark</source>
+        <target>Dark</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

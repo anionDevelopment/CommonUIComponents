@@ -1,6 +1,6 @@
 name: mat_darkmode_toggle_button
 description: "A flutter-widget which lets the user choose the color-scheme of an application between the three modes system, light and dark."
-version: 3.0.2
+version: 3.0.3
 homepage: https://github.com/anionDevelopment/CommonUIComponents
 repository: https://github.com/anionDevelopment/CommonUIComponents
 issue_tracker: https://github.com/anionDevelopment/CommonUIComponents/issues
@@ -21,6 +21,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Generates MatDarkmodeToggleButtonLocalizations (see l10n.yaml), which translates the default-texts of the widget. "intl" is used by the
+  # generated code; it is pinned to exactly the version which flutter_localizations of the used Flutter-SDK requires.
+  flutter_localizations:
+    sdk: flutter
+  intl: 0.20.3
   shared_preferences: ^2.5.5
 
 dev_dependencies:
@@ -32,3 +37,5 @@ dev_dependencies:
   path: 1.9.1
 
 flutter:
+  # Generates the class MatDarkmodeToggleButtonLocalizations out of the arb-files in lib/l10n, configured by l10n.yaml.
+  generate: true

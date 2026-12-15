@@ -1,15 +1,14 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectChange, MatSelectModule } from '@angular/material/select';
-import { allCountries } from './all-countries';
 import { NgxCountry, labelOf } from './ngx-country';
 
 /**
  * Lets the user choose one country, shown with its flag and its english name.
  *
- * Unlike a selector which is handed its entries, this component brings the countries with it: `allCountries`, the
- * list of ISO 3166-1. An application which wants "a country-selector" therefore binds nothing but the output, and
- * one which offers only some countries passes its own `countries`. What the chosen country *means* - a
+ * The component offers exactly the countries it is given through `countries` - none more, none less, in the given
+ * order - because which countries are allowed is a decision of the application. An application which wants to
+ * offer every country passes `allCountries`, the list of every country, explicitly. What the chosen country *means* - a
  * nationality, a place of residence, a shipping-destination - is the application's business; the component emits
  * the code of the country and does nothing else with it.
  *
@@ -27,14 +26,14 @@ import { NgxCountry, labelOf } from './ngx-country';
 })
 export class NgxCountrySelectorComponent {
 
-  /** The countries the user can choose from, in the order they are offered. Defaults to every country there is. */
-  public readonly countries = input<readonly NgxCountry[]>(allCountries);
+  /** The countries the user can choose from, in the order they are offered. Their `code`-values have to be distinct. */
+  public readonly countries = input.required<readonly NgxCountry[]>();
 
   /** The code of the country which is preselected. */
   public readonly selectedCountry = input<string | undefined>(undefined);
 
-  /** The label of the control itself. Set it to a translated text if the application is localized. */
-  public readonly label = input<string>('Country');
+  /** The label of the control itself. Its default-text is translated by `$localize` (id "NgxCountrySelector.label"). */
+  public readonly label = input<string>($localize`:@@NgxCountrySelector.label:Country`);
 
   /** Emits the code of the country the user chose, for example "DE". */
   public readonly countrySelected = output<string>();

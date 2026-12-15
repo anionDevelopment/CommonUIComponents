@@ -2,7 +2,9 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "outDir": "../out-tsc/demo",
-    "types": []
+    "types": [
+      "@angular/localize"
+    ]
   },
   "files": [
     "main.ts"

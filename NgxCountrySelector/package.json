@@ -1,18 +1,19 @@
 {
   "name": "@aniondev/ngx-country-selector",
-  "version": "3.0.1",
+  "version": "3.0.3",
   "description": "An angular-component which lets the user choose a country from the countries of ISO 3166-1, shown with their flag and their english name.",
   "scripts": {
     "build": "npm run build-QualityCheck",
-    "build-Development": "ng build ngx-country-selector --configuration Development",
-    "build-Productive": "ng build ngx-country-selector --configuration Productive",
-    "build-QualityCheck": "ng build ngx-country-selector --configuration QualityCheck",
+    "build-Development": "ng build NgxCountrySelector --configuration Development",
+    "build-Productive": "ng build NgxCountrySelector --configuration Productive",
+    "build-QualityCheck": "ng build NgxCountrySelector --configuration QualityCheck",
+    "extract-translations": "ng extract-i18n demo",
     "lint": "ng lint",
     "start": "ng serve demo --configuration Development --host 0.0.0.0 --live-reload=false --disable-host-check",
     "test": "npm run test-QualityCheck",
-    "test-Development": "ng test ngx-country-selector --configuration Development --watch false",
-    "test-Productive": "ng test ngx-country-selector --configuration Productive --watch false",
-    "test-QualityCheck": "ng test ngx-country-selector --configuration QualityCheck --watch false"
+    "test-Development": "ng test NgxCountrySelector --configuration Development --watch false",
+    "test-Productive": "ng test NgxCountrySelector --configuration Productive --watch false",
+    "test-QualityCheck": "ng test NgxCountrySelector --configuration QualityCheck --watch false"
   },
   "repository": {
     "type": "git",
@@ -45,6 +46,7 @@
     "@angular/common": "^22.1.1",
     "@angular/core": "^22.1.1",
     "@angular/forms": "^22.1.1",
+    "@angular/localize": "^22.1.1",
     "@angular/material": "^22.1.1"
   },
   "dependencies": {
@@ -61,6 +63,7 @@
     "@angular/compiler-cli": "22.1.1",
     "@angular/core": "22.1.1",
     "@angular/forms": "22.1.1",
+    "@angular/localize": "22.1.1",
     "@angular/material": "22.1.1",
     "@angular/platform-browser": "22.1.1",
     "@angular/platform-browser-dynamic": "22.1.1",

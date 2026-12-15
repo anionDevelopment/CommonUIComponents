@@ -6,7 +6,7 @@
 
 ## Idea
 
-Applications which are available in several languages or regional variants usually need one control which lets the user switch between them. Which cultures are offered - and which text is shown for each of them - differs per application, so the widget does not hard-code either: it takes the list as a parameter and only reports which culture the user chose. Applying the chosen culture (for example switching the locale of the application) is deliberately left to the application which uses the widget.
+Applications which are available in several languages or regional variants usually need one control which lets the user switch between them. Which cultures are offered - and which text is shown for each of them - differs per application, so the widget does not hard-code either: it takes the list as a parameter and only reports which culture the user chose. Applying the chosen culture (for example switching the locale of the application) is deliberately left to the application which uses the widget. For an application which simply wants to offer every culture, the package ships such a list as `allCultures`, which the application passes explicitly: every language of the country-information of the repository on its own (for example `de`, `German`) and every common combination of a language and a country (for example `de-AT`, `German (Austria)`). `allCultures` is generated from `Other/Resources/CountryInformation` (`Languages.csv`, `CommonForeignLanguagesInCountries.csv` and `Countries.csv`, taken from the repository CountryInformation), which is the single source of truth for it.
 
 ## Example
 
@@ -89,14 +89,32 @@ class _ToolbarState extends State<Toolbar> {
 
 ### 3. Parameters
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `cultures` | `List<MatCultureOption>` | (required) | The cultures the user can choose from. Each entry has a `culture` (the identifier, for example `'en-GB'`) and a `label` (the text shown for it, typically the language-name in English, for example `'English (UK)'`). The entries are shown in the given order and their `culture`-values have to be distinct. |
-| `onCultureSelected` | `ValueChanged<String>` | (required) | Called with the `culture` of the entry the user chose. |
-| `selectedCulture` | `String?` | `null` | The `culture` of the entry which is preselected. A value which is not part of `cultures` is treated as "nothing is chosen". |
-| `label` | `String` | `'Culture'` | The label of the control itself. Set it to a translated text if the application is localized. |
+| Name                | Type                     | Default     | Description                                                                                                                                                                                                                                                                                                     |
+| ------------------- | ------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cultures`          | `List<MatCultureOption>` | (required)  | The cultures the user can choose from. Each entry has a `culture` (the identifier, for example `'en-GB'`) and a `label` (the text shown for it, typically the language-name in English, for example `'English (UK)'`). The entries are shown in the given order and their `culture`-values have to be distinct. |
+| `onCultureSelected` | `ValueChanged<String>`   | (required)  | Called with the `culture` of the entry the user chose.                                                                                                                                                                                                                                                          |
+| `selectedCulture`   | `String?`                | `null`      | The `culture` of the entry which is preselected. A value which is not part of `cultures` is treated as "nothing is chosen".                                                                                                                                                                                     |
+| `label`             | `String?`                | `null`      | The label of the control itself. If it is null then the translated default-text "Culture" is shown (see [Translations](#translations)).                                                                                                                                                                                                                   |
 
-Both which cultures are offered and which text is shown for each of them are decided entirely by the caller - the widget does not hard-code or know about any real-world culture. It also does not apply the chosen culture anywhere itself (neither to the locale of the application, nor to a translation-package, nor to a persisted setting): which mechanism an application uses to switch its locale is its own decision.
+Both which cultures are offered and which text is shown for each of them are decided entirely by the caller - the widget itself does not hard-code any real-world culture; `allCultures` is only data which the caller can pass. It also does not apply the chosen culture anywhere itself (neither to the locale of the application, nor to a translation-package, nor to a persisted setting): which mechanism an application uses to switch its locale is its own decision.
+
+## Translations
+
+The default-texts of the widget (the label "Culture") are translated into every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_flutter(True)` defines. They are generated by `flutter gen-l10n` into the class `MatCultureSelectorLocalizations`, so an application which shows the widget registers its delegate:
+
+```dart
+MaterialApp(
+  localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+    MatCultureSelectorLocalizations.delegate,
+    // ... the other delegates of the application
+  ],
+  // ...
+)
+```
+
+A text which the application passes to the widget itself is shown as it is and is not translated.
+
+`lib/l10n/app_en.arb` defines which texts exist and their english texts. All other arb-files are maintained by `Other/CommonTasks.py` out of the xlf-files in `Other/Resources/Translations` and are not edited by hand.
 
 ## Example-application
 

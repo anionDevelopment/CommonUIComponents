@@ -17,6 +17,7 @@ const List<MatCultureOption> _cultures = <MatCultureOption>[
 /// the example-picture of the readme without being cropped afterwards.
 Widget _applicationWithTheCultureSelector(ThemeData theme) {
   return MaterialApp(
+    localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatCultureSelectorLocalizations.delegate],
     debugShowCheckedModeBanner: false,
     theme: theme,
     home: Scaffold(

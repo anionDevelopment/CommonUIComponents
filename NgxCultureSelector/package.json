@@ -1,18 +1,19 @@
 {
   "name": "@aniondev/ngx-culture-selector",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "description": "An angular-component which lets the user choose a culture from a configurable list of cultures.",
   "scripts": {
     "build": "npm run build-QualityCheck",
-    "build-Development": "ng build ngx-culture-selector --configuration Development",
-    "build-Productive": "ng build ngx-culture-selector --configuration Productive",
-    "build-QualityCheck": "ng build ngx-culture-selector --configuration QualityCheck",
+    "build-Development": "ng build NgxCultureSelector --configuration Development",
+    "build-Productive": "ng build NgxCultureSelector --configuration Productive",
+    "build-QualityCheck": "ng build NgxCultureSelector --configuration QualityCheck",
+    "extract-translations": "ng extract-i18n demo",
     "lint": "ng lint",
     "start": "ng serve demo --configuration Development --host 0.0.0.0 --live-reload=false --disable-host-check",
     "test": "npm run test-QualityCheck",
-    "test-Development": "ng test ngx-culture-selector --configuration Development --watch false",
-    "test-Productive": "ng test ngx-culture-selector --configuration Productive --watch false",
-    "test-QualityCheck": "ng test ngx-culture-selector --configuration QualityCheck --watch false"
+    "test-Development": "ng test NgxCultureSelector --configuration Development --watch false",
+    "test-Productive": "ng test NgxCultureSelector --configuration Productive --watch false",
+    "test-QualityCheck": "ng test NgxCultureSelector --configuration QualityCheck --watch false"
   },
   "repository": {
     "type": "git",
@@ -45,6 +46,7 @@
     "@angular/common": "^22.1.1",
     "@angular/core": "^22.1.1",
     "@angular/forms": "^22.1.1",
+    "@angular/localize": "^22.1.1",
     "@angular/material": "^22.1.1"
   },
   "dependencies": {
@@ -61,6 +63,7 @@
     "@angular/compiler-cli": "22.1.1",
     "@angular/core": "22.1.1",
     "@angular/forms": "22.1.1",
+    "@angular/localize": "22.1.1",
     "@angular/material": "22.1.1",
     "@angular/platform-browser": "22.1.1",
     "@angular/platform-browser-dynamic": "22.1.1",

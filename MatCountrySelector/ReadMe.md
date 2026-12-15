@@ -6,7 +6,7 @@
 
 ## Idea
 
-Almost every application which asks for a country asks for the same list: the countries of ISO 3166-1. So this widget brings that list with it instead of asking the application for it - an application which wants a country-selector passes nothing but a callback. An application which offers only some countries (the countries it ships to, for example) passes its own list.
+The widget offers exactly the countries the application passes to it - none more, none less, in the given order - because which countries are allowed is a decision of the application. Since many applications which ask for a country want every country, the package ships such a list as `allCountries`, which an application passes explicitly to offer every country. `allCountries` is generated from the countries-file of the repository (`Other/Resources/CountryInformation/Countries.csv`, taken from the repository CountryInformation), which is the single source of truth for it. An application which offers only some countries (the countries it ships to, for example) passes its own list.
 
 What the chosen country *means* stays the application's business: the widget reports the two-letter-code of the country the user chose and does nothing else with it.
 
@@ -70,6 +70,7 @@ class _AddressFormState extends State<AddressForm> {
     return SizedBox(
       width: 320,
       child: MatCountrySelector(
+        countries: allCountries,
         selectedCountry: _chosenCountry,
         onCountrySelected: _onCountrySelected,
       ),
@@ -87,17 +88,35 @@ class _AddressFormState extends State<AddressForm> {
 
 ### 3. Parameters
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `onCountrySelected` | `ValueChanged<String>` | (required) | Called with the `code` of the country the user chose, for example `'DE'`. |
-| `countries` | `List<MatCountry>` | `allCountries` | The countries the user can choose from, in the order they are offered. Pass an own list to offer only some of them; their `code`-values have to be distinct. |
-| `selectedCountry` | `String?` | `null` | The `code` of the country which is preselected. A code which is not part of `countries` is treated as "nothing is chosen". |
-| `label` | `String` | `'Country'` | The label of the control itself. Set it to a translated text if the application is localized. |
-| `hint` | `String?` | `null` | The text shown while nothing is chosen yet. |
+| Name                | Type                   | Default     | Description                                                                                                                                                                                      |
+| ------------------- | ---------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `onCountrySelected` | `ValueChanged<String>` | (required)  | Called with the `code` of the country the user chose, for example `'DE'`.                                                                                                                        |
+| `countries`         | `List<MatCountry>`     | (required)  | The countries the user can choose from, in the order they are offered. Exactly these countries are offered; pass `allCountries` to offer every country. Their `code`-values have to be distinct. |
+| `selectedCountry`   | `String?`              | `null`      | The `code` of the country which is preselected. A code which is not part of `countries` is treated as "nothing is chosen".                                                                       |
+| `label`             | `String?`              | `null`      | The label of the control itself. If it is null then the translated default-text "Country" is shown (see [Translations](#translations)).                                                                                                    |
+| `hint`              | `String?`              | `null`      | The text shown while nothing is chosen yet.                                                                                                                                                      |
 
-`MatCountry` describes one country: its `code` (the two-letter-code of ISO 3166-1), its `name` (the english name) and its `flag` (derived from the code). `allCountries` is the list of all 249 of them, ordered by their english name.
+`MatCountry` describes one country: its `code` (the two-letter-code of ISO 3166-1), its `name` (the english name) and its `flag` (derived from the code). `allCountries` is the list of every country of the countries-file of the repository, ordered by their english name.
 
 The widget does not apply the chosen country anywhere itself and knows nothing about what a country means for an application - a nationality, a place of residence, a shipping-destination are all the same choice to it.
+
+## Translations
+
+The default-texts of the widget (the label "Country") are translated into every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_flutter(True)` defines. They are generated by `flutter gen-l10n` into the class `MatCountrySelectorLocalizations`, so an application which shows the widget registers its delegate:
+
+```dart
+MaterialApp(
+  localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+    MatCountrySelectorLocalizations.delegate,
+    // ... the other delegates of the application
+  ],
+  // ...
+)
+```
+
+A text which the application passes to the widget itself is shown as it is and is not translated.
+
+`lib/l10n/app_en.arb` defines which texts exist and their english texts. All other arb-files are maintained by `Other/CommonTasks.py` out of the xlf-files in `Other/Resources/Translations` and are not edited by hand.
 
 ## Example-application
 

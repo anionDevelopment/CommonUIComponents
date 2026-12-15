@@ -19,6 +19,7 @@ const List<MatCountry> _countries = <MatCountry>[
 /// the country-selector has no colors of its own and takes them from this theme.
 Widget _applicationWithTheCountrySelector(ThemeData theme) {
   return MaterialApp(
+    localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatCountrySelectorLocalizations.delegate],
     debugShowCheckedModeBanner: false,
     theme: theme,
     home: Scaffold(

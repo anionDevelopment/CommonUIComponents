@@ -37,11 +37,11 @@ All of them are exported by `lib/mat_darkmode_toggle_button.dart`, which is the 
 
 The package does not build a second theme and does not exchange any theme at runtime. It only decides which of the two themes the application already passes to its `MaterialApp` is used, by setting the `themeMode`:
 
-| Mode | `MaterialApp.themeMode` | Result |
-| --- | --- | --- |
-| `system` | `ThemeMode.system` | follows the operating-system-theme |
-| `light` | `ThemeMode.light` | always `MaterialApp.theme` |
-| `dark` | `ThemeMode.dark` | always `MaterialApp.darkTheme` |
+| Mode     | `MaterialApp.themeMode` | Result                             |
+| -------- | ----------------------- | ---------------------------------- |
+| `system` | `ThemeMode.system`      | follows the operating-system-theme |
+| `light`  | `ThemeMode.light`       | always `MaterialApp.theme`         |
+| `dark`   | `ThemeMode.dark`        | always `MaterialApp.darkTheme`     |
 
 That is the reason why the mode `system` follows a change of the setting of the operating-system without any code: Flutter re-evaluates the platform-brightness by itself and `ThemeMode.system` reacts to it.
 

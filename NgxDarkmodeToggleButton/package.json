@@ -1,18 +1,19 @@
 {
   "name": "@aniondev/ngx-darkmode-toggle-button",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "description": "An angular-component which lets the user choose between the color-schemes system, light and dark.",
   "scripts": {
     "build": "npm run build-QualityCheck",
-    "build-Development": "ng build ngx-darkmode-toggle-button --configuration Development",
-    "build-Productive": "ng build ngx-darkmode-toggle-button --configuration Productive",
-    "build-QualityCheck": "ng build ngx-darkmode-toggle-button --configuration QualityCheck",
+    "build-Development": "ng build NgxDarkmodeToggleButton --configuration Development",
+    "build-Productive": "ng build NgxDarkmodeToggleButton --configuration Productive",
+    "build-QualityCheck": "ng build NgxDarkmodeToggleButton --configuration QualityCheck",
+    "extract-translations": "ng extract-i18n demo",
     "lint": "ng lint",
     "start": "ng serve demo --configuration Development --host 0.0.0.0 --live-reload=false --disable-host-check",
     "test": "npm run test-QualityCheck",
-    "test-Development": "ng test ngx-darkmode-toggle-button --configuration Development --watch false",
-    "test-Productive": "ng test ngx-darkmode-toggle-button --configuration Productive --watch false",
-    "test-QualityCheck": "ng test ngx-darkmode-toggle-button --configuration QualityCheck --watch false"
+    "test-Development": "ng test NgxDarkmodeToggleButton --configuration Development --watch false",
+    "test-Productive": "ng test NgxDarkmodeToggleButton --configuration Productive --watch false",
+    "test-QualityCheck": "ng test NgxDarkmodeToggleButton --configuration QualityCheck --watch false"
   },
   "repository": {
     "type": "git",
@@ -44,6 +45,7 @@
     "@angular/common": "^22.1.1",
     "@angular/core": "^22.1.1",
     "@angular/forms": "^22.1.1",
+    "@angular/localize": "^22.1.1",
     "@angular/material": "^22.1.1"
   },
   "dependencies": {
@@ -60,6 +62,7 @@
     "@angular/compiler-cli": "22.1.1",
     "@angular/core": "22.1.1",
     "@angular/forms": "22.1.1",
+    "@angular/localize": "22.1.1",
     "@angular/material": "22.1.1",
     "@angular/platform-browser": "22.1.1",
     "@angular/platform-browser-dynamic": "22.1.1",

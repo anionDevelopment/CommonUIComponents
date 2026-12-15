@@ -6,7 +6,7 @@
 
 ## Idea
 
-Applications which are available in several languages or regional variants usually need one control which lets the user switch between them. Which cultures are offered - and which text is shown for each of them - differs per application, so the component does not hard-code either: it takes the list as input and only reports which culture the user chose. Applying the chosen culture (for example switching the locale of the application) is deliberately left to the application which uses the component.
+Applications which are available in several languages or regional variants usually need one control which lets the user switch between them. Which cultures are offered - and which text is shown for each of them - differs per application, so the component does not hard-code either: it takes the list as input and only reports which culture the user chose. Applying the chosen culture (for example switching the locale of the application) is deliberately left to the application which uses the component. For an application which simply wants to offer every culture, the package ships such a list as `allCultures`, which the application passes explicitly: every language of the country-information of the repository on its own (for example `de`, `German`) and every common combination of a language and a country (for example `de-AT`, `German (Austria)`). `allCultures` is generated from `Other/Resources/CountryInformation` (`Languages.csv`, `CommonForeignLanguagesInCountries.csv` and `Countries.csv`, taken from the repository CountryInformation), which is the single source of truth for it.
 
 ## Example
 
@@ -18,6 +18,7 @@ The trigger always shows the label of the currently chosen culture. Clicking it 
 ## Requirements
 
 - Angular 22
+- `@angular/localize` 22, loaded by the application (see [Translations](#translations))
 - Angular Material 22 (the component is built on `mat-select`)
 
 ## Installation
@@ -72,14 +73,20 @@ export class ToolbarComponent {
 
 ### 3. Inputs and outputs
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `cultures` | `NgxCultureOption[]` | (required) | The cultures the user can choose from. Each entry has a `culture` (the identifier, for example `'en-GB'`) and a `label` (the text shown for it, typically the language-name in English, for example `'English (UK)'`). |
-| `selectedCulture` | `string \| undefined` | `undefined` | The `culture` of the entry which is preselected. |
-| `label` | `string` | `'Culture'` | The label of the control itself. Set it to a translated text if the application is localized. |
-| `cultureSelected` | `EventEmitter<string>` (output) | - | Emits the `culture` of the entry the user chose. |
+| Name              | Type                            | Default     | Description                                                                                                                                                                                                            |
+| ----------------- | ------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cultures`        | `readonly NgxCultureOption[]`   | (required)  | The cultures the user can choose from. Each entry has a `culture` (the identifier, for example `'en-GB'`) and a `label` (the text shown for it, typically the language-name in English, for example `'English (UK)'`). |
+| `selectedCulture` | `string \| undefined`           | `undefined` | The `culture` of the entry which is preselected.                                                                                                                                                                       |
+| `label`           | `string`                        | `'Culture'` | The label of the control itself. Its default-text is translated by `$localize` (see [Translations](#translations)).                                                                                                                          |
+| `cultureSelected` | `EventEmitter<string>` (output) | -           | Emits the `culture` of the entry the user chose.                                                                                                                                                                       |
 
-Both which cultures are offered and which text is shown for each of them are decided entirely by the caller - the component does not hard-code or know about any real-world culture. It also does not apply the chosen culture anywhere itself (for example to `document`, to a translation-service or to the `localStorage`): which mechanism an application uses to switch its locale is its own decision.
+Both which cultures are offered and which text is shown for each of them are decided entirely by the caller - the component itself does not hard-code any real-world culture; `allCultures` is only data which the caller can pass. It also does not apply the chosen culture anywhere itself (for example to `document`, to a translation-service or to the `localStorage`): which mechanism an application uses to switch its locale is its own decision.
+
+## Translations
+
+The default-texts of the component (the label "Culture") are marked with `$localize`, so the application which uses the component has to load `@angular/localize/init` (for example as polyfill) and translates them like its own texts. A text which the application passes to the component itself is shown as it is.
+
+The texts of the component are extracted into `Other/Resources/Translations` (`npm run extract-translations`), and `Other/CommonTasks.py` creates and synchronizes the translation-files for every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_angular(True)` defines. The xlf-files are not edited by hand.
 
 ## Development
 

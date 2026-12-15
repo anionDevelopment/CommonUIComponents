@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="nb">
+  <file id="flutterl10n" original="app_en.arb">
+    <unit id="label">
+      <segment state="initial" subState="sc:fallback">
+        <source>Country</source>
+        <target>Country</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

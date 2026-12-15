@@ -25,13 +25,13 @@ The package consists of three parts only:
 
 - `MatCountrySelector`, the widget which lets the user choose one country.
 - `MatCountry`, the type which describes one country: its two-letter-code, its english name and its flag.
-- `allCountries`, the list of all countries of ISO 3166-1, which the widget offers unless the application passes its own list.
+- `allCountries`, the list of every country of `<repository>/Other/Resources/CountryInformation/Countries.csv` (generated from it by `Other/UpdateDependencies.py`), which an application passes explicitly to offer every country.
 
 All three are exported by `lib/mat_country_selector.dart`, which is the entry-file of the package.
 
 ## The contract of the widget
 
-- `countries` is the list the user chooses from. It defaults to `allCountries`, so an application which just wants "a country-selector" passes nothing; an application which offers only a few countries passes its own list.
+- `countries` is the list the user chooses from. It is required and has no default: the widget offers exactly these countries. An application which wants every country passes `allCountries`; an application which offers only a few countries passes its own list.
 - `onCountrySelected` is called with the code of the country the user chose (for example `DE`), not with its name.
 - `selectedCountry` optionally preselects one country by its code. A code which is not part of `countries` is treated as "nothing is chosen": the underlying menu requires its value to be one of its entries and would otherwise fail to build, which would turn a stale preselection of the application into a crash.
 - `label` is the visible label of the control itself (not of one entry), so applications can pass a translated text.

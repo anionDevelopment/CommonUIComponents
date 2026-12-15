@@ -1,6 +1,6 @@
 name: mat_country_selector
 description: "A flutter-widget which lets the user choose a country from the countries of ISO 3166-1, shown with their flag and their english name, based on material design."
-version: 3.0.2
+version: 3.0.3
 repository: https://github.com/anionDevelopment/CommonUIComponents
 homepage: https://github.com/anionDevelopment/CommonUIComponents
 issue_tracker: https://github.com/anionDevelopment/CommonUIComponents/issues
@@ -18,6 +18,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Generates MatCountrySelectorLocalizations (see l10n.yaml), which translates the default-texts of the widget. "intl" is used by the
+  # generated code; it is pinned to exactly the version which flutter_localizations of the used Flutter-SDK requires.
+  flutter_localizations:
+    sdk: flutter
+  intl: 0.20.3
 
 dev_dependencies:
   flutter_test:
@@ -29,4 +34,6 @@ dev_dependencies:
   path: 1.9.1
 
 flutter:
+  # Generates the class MatCountrySelectorLocalizations out of the arb-files in lib/l10n, configured by l10n.yaml.
+  generate: true
   uses-material-design: true

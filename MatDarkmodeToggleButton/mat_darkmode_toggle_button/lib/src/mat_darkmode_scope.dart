@@ -29,6 +29,9 @@ class MatDarkmodeScope extends StatelessWidget {
   final MatDarkmodeController controller;
 
   /// Creates the widgets below this scope. It is called again whenever the mode changes.
+  ///
+  /// It gets the mode which has to be applied. While no mode is chosen that is [ThemeMode.system], because an
+  /// application whose user did not choose anything follows the operating-system.
   final Widget Function(BuildContext context, ThemeMode mode) builder;
 
   /// Returns the controller of the closest [MatDarkmodeScope] above [context].
@@ -49,13 +52,13 @@ class MatDarkmodeScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
+    return ValueListenableBuilder<ThemeMode?>(
       valueListenable: controller,
-      builder: (BuildContext context, ThemeMode mode, Widget? child) => _MatDarkmodeScopeMarker(
+      builder: (BuildContext context, ThemeMode? mode, Widget? child) => _MatDarkmodeScopeMarker(
         controller: controller,
         // The builder is called below the marker and not beside it, so that the widgets it creates can already
         // find the controller with "MatDarkmodeScope.of".
-        child: Builder(builder: (BuildContext context) => builder(context, mode)),
+        child: Builder(builder: (BuildContext context) => builder(context, mode ?? ThemeMode.system)),
       ),
     );
   }

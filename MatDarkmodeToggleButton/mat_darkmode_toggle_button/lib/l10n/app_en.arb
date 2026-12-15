@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "semanticsLabel": "Color scheme",
+  "@semanticsLabel": {
+    "description": "The label of the whole control which lets the user choose the color-scheme."
+  },
+  "lightLabel": "Light",
+  "@lightLabel": {
+    "description": "The label of the button which chooses the light color-scheme."
+  },
+  "systemLabel": "System",
+  "@systemLabel": {
+    "description": "The label of the button which lets the color-scheme follow the operating-system."
+  },
+  "darkLabel": "Dark",
+  "@darkLabel": {
+    "description": "The label of the button which chooses the dark color-scheme."
+  }
+}

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'all_countries.dart';
+import '../l10n/mat_country_selector_localizations.dart';
 import 'mat_country.dart';
 
 /// Lets the user choose one country, shown with its flag and its english name.
 ///
-/// Unlike a selector which is handed its entries, this widget brings the countries with it: [allCountries], the
-/// list of ISO 3166-1. An application which wants "a country-selector" therefore passes nothing but the callback,
-/// and one which offers only some countries passes its own [countries]. What the chosen country *means* - a
+/// The widget offers exactly the countries it is given through [countries] - none more, none less, in the given
+/// order - because which countries are allowed is a decision of the application. An application which wants to
+/// offer every country passes `allCountries`, the list of every country, explicitly. What the chosen country *means* - a
 /// nationality, a place of residence, a shipping-destination - is the application's business; the widget reports
 /// the code of the country and does nothing else with it.
 ///
@@ -18,15 +18,17 @@ import 'mat_country.dart';
 /// The widget takes the width it is given, like every other material form-field, so it has to be placed somewhere
 /// with a bounded width (for example inside a [SizedBox], an [Expanded] or a [Column]).
 class MatCountrySelector extends StatelessWidget {
-  /// The countries the user can choose from, in the order they are offered. Defaults to [allCountries]; the
-  /// [MatCountry.code]-values have to be distinct.
+  /// The countries the user can choose from, in the order they are offered. Exactly these countries are offered;
+  /// the [MatCountry.code]-values have to be distinct.
   final List<MatCountry> countries;
 
   /// The code of the country which is preselected, or `null` if none is chosen yet.
   final String? selectedCountry;
 
-  /// The label of the control itself. Set it to a translated text if the application is localized.
-  final String label;
+  /// The label of the control itself. If it is null then the translated default-text of
+  /// [MatCountrySelectorLocalizations] is shown, which requires [MatCountrySelectorLocalizations.delegate] to be
+  /// registered in the application.
+  final String? label;
 
   /// The text shown while nothing is chosen yet.
   final String? hint;
@@ -38,10 +40,10 @@ class MatCountrySelector extends StatelessWidget {
   /// [onCountrySelected].
   const MatCountrySelector({
     super.key,
+    required this.countries,
     required this.onCountrySelected,
-    this.countries = allCountries,
     this.selectedCountry,
-    this.label = 'Country',
+    this.label,
     this.hint,
   });
 
@@ -52,7 +54,7 @@ class MatCountrySelector extends StatelessWidget {
       // key makes the menu (which otherwise keeps its own first selection) follow it.
       key: ValueKey<String?>(_chosenCountry()),
       initialSelection: _chosenCountry(),
-      label: Text(label),
+      label: Text(label ?? MatCountrySelectorLocalizations.of(context).label),
       hintText: hint,
       enableFilter: true,
       requestFocusOnTap: true,
@@ -65,7 +67,7 @@ class MatCountrySelector extends StatelessWidget {
     );
   }
 
-  /// How tall the opened list may become. Without a limit it would try to be as tall as 249 entries.
+  /// How tall the opened list may become. Without a limit it would try to be as tall as all of its entries.
   static const double _menuHeight = 320;
 
   /// The country the menu shows as the chosen one, or `null` if it shows none.

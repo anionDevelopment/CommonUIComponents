@@ -23,8 +23,15 @@ export class NgxDarkmodeService {
 
   private readonly document = inject(DOCUMENT);
 
-  /** The mode the user chose. Write to it to change the mode. */
-  public readonly mode = signal<ThemeMode>('system');
+  /**
+   * The mode the user chose, or null if no mode is chosen. Write to it to change the mode.
+   *
+   * The state "no mode is chosen" is only reached by writing null to it. It is meant for an application which
+   * manages the choice itself (for example in the profile of the user) and wants to show that the user did not
+   * choose anything: the document then follows the operating-system like in the mode "system", but the control
+   * marks none of its buttons.
+   */
+  public readonly mode = signal<ThemeMode | null>('system');
 
   /** Whether the stored mode was loaded already. Before that the value of "mode" is only the default. */
   private readonly persistedModeWasRead = signal<boolean>(false);
@@ -33,7 +40,7 @@ export class NgxDarkmodeService {
     // The effect is created here and not inside the callback below, because an effect can only be created in an
     // injection-context. Everything it touches is guarded, so it also works with server-side-rendering.
     effect(() => {
-      const mode: ThemeMode = this.mode();
+      const mode: ThemeMode | null = this.mode();
       // Nothing is applied and nothing is stored before the stored mode was read. Otherwise the default would
       // overwrite the choice of a returning user in the storage before that choice was even loaded, which would
       // reset the mode to "system" on every reload of the page.
@@ -59,7 +66,7 @@ export class NgxDarkmodeService {
     return value !== null && themeModes.includes(value as ThemeMode);
   }
 
-  private applyMode(mode: ThemeMode): void {
+  private applyMode(mode: ThemeMode | null): void {
     // With server-side-rendering or prerendering there is no window, so there is neither a storage to write to
     // nor a document whose change would reach the user. The mode is applied again as soon as the page is alive
     // in the browser.
@@ -67,8 +74,13 @@ export class NgxDarkmodeService {
     if (window === null) {
       return;
     }
-    window.localStorage.setItem(themeModeStorageKey, mode);
-    if (mode === 'system') {
+    // No chosen mode is stored as no entry, so that nothing is left in the storage which looks like a choice.
+    if (mode === null) {
+      window.localStorage.removeItem(themeModeStorageKey);
+    } else {
+      window.localStorage.setItem(themeModeStorageKey, mode);
+    }
+    if (mode === null || mode === 'system') {
       this.document.documentElement.removeAttribute('data-theme');
     } else {
       this.document.documentElement.setAttribute('data-theme', mode);

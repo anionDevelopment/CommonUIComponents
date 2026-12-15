@@ -7,6 +7,23 @@ import { allCountries } from './all-countries';
 import { NgxCountry, flagOf, labelOf } from './ngx-country';
 import { NgxCountrySelectorComponent } from './ngx-country-selector.component';
 
+/**
+ * Compares two texts the way the generated lists are ordered: a letter with a diacritic counts as its base letter
+ * and upper and lower case are not distinguished; texts which are equal by this are compared by their original text.
+ */
+function compareForSorting(first: string, second: string): number {
+  const fold = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const foldedFirst: string = fold(first);
+  const foldedSecond: string = fold(second);
+  if (foldedFirst !== foldedSecond) {
+    return foldedFirst < foldedSecond ? -1 : 1;
+  }
+  if (first === second) {
+    return 0;
+  }
+  return first < second ? -1 : 1;
+}
+
 describe('flagOf', () => {
 
   it('derives the flag of a country from its code', () => {
@@ -31,9 +48,9 @@ describe('flagOf', () => {
 
 describe('allCountries', () => {
 
-  it('holds the countries of ISO 3166-1', () => {
-    expect(allCountries.length).toBe(249);
+  it('holds the countries of the countries-file of the repository', () => {
     expect(allCountries).toContainEqual({ code: 'DE', name: 'Germany' });
+    expect(allCountries).toContainEqual({ code: 'JP', name: 'Japan' });
   });
 
   it('gives every country its own code', () => {
@@ -51,7 +68,7 @@ describe('allCountries', () => {
   it('is ordered by the english name, which is how it is read', () => {
     const names: string[] = allCountries.map((country) => country.name);
 
-    expect(names).toEqual([...names].sort());
+    expect(names).toEqual([...names].sort(compareForSorting));
   });
 });
 
@@ -85,11 +102,25 @@ describe('NgxCountrySelectorComponent', () => {
     expect(labels).toEqual(countries.map((country) => labelOf(country)));
   });
 
-  it('offers all countries of the world when it was given none', async () => {
-    const withoutAList: ComponentFixture<NgxCountrySelectorComponent> =
-      TestBed.createComponent(NgxCountrySelectorComponent);
-    withoutAList.detectChanges();
-    const select: MatSelectHarness = await TestbedHarnessEnvironment.loader(withoutAList).getHarness(MatSelectHarness);
+  it('offers exactly the countries of another list when it is given another one', async () => {
+    const otherCountries: NgxCountry[] = [
+      { code: 'CH', name: 'Switzerland' },
+      { code: 'AT', name: 'Austria' },
+    ];
+    fixture.componentRef.setInput('countries', otherCountries);
+    fixture.detectChanges();
+    const select: MatSelectHarness = await loader.getHarness(MatSelectHarness);
+    await select.open();
+
+    const options = await select.getOptions();
+    const labels: string[] = await Promise.all(options.map((option) => option.getText()));
+    expect(labels).toEqual(otherCountries.map((country) => labelOf(country)));
+  });
+
+  it('offers all countries of the world only when it is given allCountries', async () => {
+    fixture.componentRef.setInput('countries', allCountries);
+    fixture.detectChanges();
+    const select: MatSelectHarness = await loader.getHarness(MatSelectHarness);
     await select.open();
 
     expect((await select.getOptions()).length).toBe(allCountries.length);
@@ -101,6 +132,17 @@ describe('NgxCountrySelectorComponent', () => {
 
     const select: MatSelectHarness = await loader.getHarness(MatSelectHarness);
     expect(await select.getValueText()).toBe(labelOf({ code: 'JP', name: 'Japan' }));
+  });
+
+  it('shows no country as chosen when the preselected country is removed afterwards', async () => {
+    fixture.componentRef.setInput('selectedCountry', 'JP');
+    fixture.detectChanges();
+
+    fixture.componentRef.setInput('selectedCountry', undefined);
+    fixture.detectChanges();
+
+    const select: MatSelectHarness = await loader.getHarness(MatSelectHarness);
+    expect(await select.isEmpty()).toBe(true);
   });
 
   it('shows the label it was given', async () => {

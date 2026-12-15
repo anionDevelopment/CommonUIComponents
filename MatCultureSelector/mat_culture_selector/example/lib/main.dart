@@ -13,6 +13,7 @@ class ExampleApplication extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatCultureSelectorLocalizations.delegate],
       title: 'mat_culture_selector',
       theme: ThemeData(colorSchemeSeed: Colors.blue),
       home: const ExamplePage(),

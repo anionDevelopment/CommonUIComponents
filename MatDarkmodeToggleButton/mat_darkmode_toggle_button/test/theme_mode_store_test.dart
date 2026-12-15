@@ -63,6 +63,14 @@ void main() {
       expect(preferences.getString(themeModeStorageKey), 'dark');
     });
 
+    test('keeps nothing when no mode is chosen', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{themeModeStorageKey: 'dark'});
+      await store.save(null);
+      final SharedPreferences preferences = await SharedPreferences.getInstance();
+      expect(preferences.containsKey(themeModeStorageKey), isFalse);
+      expect(await store.load(), ThemeMode.system);
+    });
+
     test('reads back every mode it stored', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
       for (final ThemeMode mode in ThemeMode.values) {

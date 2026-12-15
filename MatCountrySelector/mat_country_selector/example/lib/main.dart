@@ -13,6 +13,7 @@ class ExampleApplication extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatCountrySelectorLocalizations.delegate],
       title: 'mat_country_selector',
       theme: ThemeData(colorSchemeSeed: Colors.blue),
       home: const ExamplePage(),
@@ -45,9 +46,13 @@ class _ExamplePageState extends State<ExamplePage> {
             children: <Widget>[
               SizedBox(
                 width: 320,
-                // No list is passed, so the widget offers every country there is - which is what most applications
-                // want from it.
-                child: MatCountrySelector(selectedCountry: _chosenCountry, onCountrySelected: _onCountrySelected),
+                // allCountries is passed, so the widget offers every country there is - which is what most
+                // applications want from it.
+                child: MatCountrySelector(
+                  countries: allCountries,
+                  selectedCountry: _chosenCountry,
+                  onCountrySelected: _onCountrySelected,
+                ),
               ),
               const SizedBox(height: 24),
               Text(_chosenCountry == null ? 'No country chosen yet.' : 'Chosen country: $_chosenCountry'),

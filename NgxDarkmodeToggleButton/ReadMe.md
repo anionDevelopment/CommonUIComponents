@@ -20,6 +20,7 @@ The three modes are visible at the same time and the active one is highlighted. 
 ## Requirements
 
 - Angular 22
+- `@angular/localize` 22, loaded by the application (see [Translations](#translations))
 - Angular Material 22 (the component uses the Material-3-theming-API and the system-tokens `--mat-sys-*`)
 - An icon-font which is provided by the application, see step 3 of the usage. This package deliberately does not bring one: which icon-font an application uses is its own decision, and a second one would only add weight.
 
@@ -102,7 +103,7 @@ import { NgxDarkmodeToggleButtonComponent } from '@aniondev/ngx-darkmode-toggle-
 export class ToolbarComponent { }
 ```
 
-The labels can be replaced, for example by translated texts:
+Every label which is not set shows its default-text, which is translated by `$localize` (see [Translations](#translations)). The labels can be replaced by other texts:
 
 ```html
 <ngx-darkmode-toggle-button
@@ -127,28 +128,37 @@ export class SettingsComponent {
 
   public constructor() {
     effect(() => {
-      const mode: ThemeMode = this.darkmodeService.mode();
+      const mode: ThemeMode | null = this.darkmodeService.mode();
       // for example: send the mode to the backend of your application
     });
   }
 
-  public applyModeOfUserProfile(mode: ThemeMode): void {
+  public applyModeOfUserProfile(mode: ThemeMode | null): void {
     this.darkmodeService.mode.set(mode);
   }
 }
 ```
 
+The mode can also be set to `null`, which states that no mode is chosen. This is meant for an application which manages the choice itself (for example in the profile of the user) and wants to show that the user did not choose anything: the document then follows the operating-system like in the mode `system`, but the control marks none of its buttons.
+
 ## Behavior
 
-| Mode | Attribute `data-theme` | `color-scheme` | Result |
-| --- | --- | --- | --- |
-| `system` | not set | `light dark` | follows the operating-system-theme |
-| `light` | `light` | `light` | always light, the operating-system is ignored |
-| `dark` | `dark` | `dark` | always dark, the operating-system is ignored |
+| Mode                       | Attribute `data-theme` | `color-scheme` | Result                                                                 |
+| -------------------------- | ---------------------- | -------------- | ---------------------------------------------------------------------- |
+| `system`                   | not set                | `light dark`   | follows the operating-system-theme                                     |
+| `light`                    | `light`                | `light`        | always light, the operating-system is ignored                          |
+| `dark`                     | `dark`                 | `dark`         | always dark, the operating-system is ignored                           |
+| `null` (no mode is chosen) | not set                | `light dark`   | follows the operating-system-theme, no button of the control is marked |
 
-The mode is stored in the `localStorage` under the key `theme`. A missing or an invalid value is treated as `system`, which is also the default for a user who did not choose anything yet.
+The mode is stored in the `localStorage` under the key `theme`. A missing or an invalid value is treated as `system`, which is also the default for a user who did not choose anything yet. While no mode is chosen (`null`) nothing is stored; that state is only reached by setting it from code and therefore has to be set again by the application after a reload of the page.
 
 With server-side-rendering or prerendering neither `localStorage` nor `window` is touched while the service is constructed: the stored value is read in `afterNextRender`.
+
+## Translations
+
+The default-texts of the component ("Color scheme", "Light", "System" and "Dark") are marked with `$localize`, so the application which uses the component has to load `@angular/localize/init` (for example as polyfill) and translates them like its own texts. A text which the application passes to the component itself is shown as it is.
+
+The texts of the component are extracted into `Other/Resources/Translations` (`npm run extract-translations`), and `Other/CommonTasks.py` creates and synchronizes the translation-files for every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_angular(True)` defines. The xlf-files are not edited by hand.
 
 ## Development
 

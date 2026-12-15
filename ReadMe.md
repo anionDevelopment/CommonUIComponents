@@ -10,14 +10,14 @@ Development-state: active development.
 
 ## Code-units
 
-| Code-unit | Component | Published as | State |
-|---|---|---|---|
-| `NgxCountrySelector` | Country-selector | npmjs.com: `@aniondev/ngx-country-selector` | enabled |
-| `MatCountrySelector` | Country-selector | pub.dev: `mat_country_selector` | enabled |
-| `NgxCultureSelector` | Culture-selector | npmjs.com: `@aniondev/ngx-culture-selector` | enabled |
-| `MatCultureSelector` | Culture-selector | pub.dev: `mat_culture_selector` | enabled |
+| Code-unit                 | Component              | Published as                                      | State   |
+| ------------------------- | ---------------------- | ------------------------------------------------- | ------- |
+| `NgxCountrySelector`      | Country-selector       | npmjs.com: `@aniondev/ngx-country-selector`       | enabled |
+| `MatCountrySelector`      | Country-selector       | pub.dev: `mat_country_selector`                   | enabled |
+| `NgxCultureSelector`      | Culture-selector       | npmjs.com: `@aniondev/ngx-culture-selector`       | enabled |
+| `MatCultureSelector`      | Culture-selector       | pub.dev: `mat_culture_selector`                   | enabled |
 | `NgxDarkmodeToggleButton` | Darkmode-toggle-button | npmjs.com: `@aniondev/ngx-darkmode-toggle-button` | enabled |
-| `MatDarkmodeToggleButton` | Darkmode-toggle-button | pub.dev: `mat_darkmode_toggle_button` | enabled |
+| `MatDarkmodeToggleButton` | Darkmode-toggle-button | pub.dev: `mat_darkmode_toggle_button`             | enabled |
 
 What a component does, how it is installed and which parameters it has is documented in the readme of its code-unit - which is also what npmjs.com respectively pub.dev shows on the page of the package. Every one of those readmes shows the component in pictures which the visual-regression-tests generate, so the pictures can not drift apart from what the component really looks like.
 

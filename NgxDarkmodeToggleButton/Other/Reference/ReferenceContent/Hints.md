@@ -31,11 +31,11 @@ Both are exported by `src/public-api.ts`, which is the entry-file of the package
 
 The component does not define a second theme and does not exchange any stylesheet at runtime. It only sets the attribute `data-theme` on the html-element, and the stylesheet of the application maps that attribute to the css-property `color-scheme`:
 
-| Mode | Attribute `data-theme` | `color-scheme` |
-| --- | --- | --- |
-| `system` | not set | `light dark` |
-| `light` | `light` | `light` |
-| `dark` | `dark` | `dark` |
+| Mode     | Attribute `data-theme` | `color-scheme` |
+| -------- | ---------------------- | -------------- |
+| `system` | not set                | `light dark`   |
+| `light`  | `light`                | `light`        |
+| `dark`   | `dark`                 | `dark`         |
 
 That is the reason why the mode `system` follows a change of the setting of the operating-system without any code: `color-scheme: light dark` reacts to it by itself. Everything else (the colors of the Material-components and of own components which use the system-tokens `--mat-sys-*`) follows from that.
 

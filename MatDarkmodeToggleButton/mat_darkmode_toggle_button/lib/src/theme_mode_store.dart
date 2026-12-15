@@ -14,8 +14,9 @@ abstract interface class ThemeModeStore {
   /// Returns the stored mode, or [ThemeMode.system] if nothing was stored yet.
   Future<ThemeMode> load();
 
-  /// Stores [mode].
-  Future<void> save(ThemeMode mode);
+  /// Stores [mode]. If [mode] is `null` then no mode is chosen and nothing is kept, so that [load] returns
+  /// [ThemeMode.system] afterwards.
+  Future<void> save(ThemeMode? mode);
 }
 
 /// Parses the value a [ThemeMode] was stored as (its [ThemeMode.name]) back into a [ThemeMode].
@@ -40,9 +41,14 @@ class SharedPreferencesThemeModeStore implements ThemeModeStore {
   }
 
   @override
-  Future<void> save(ThemeMode mode) async {
+  Future<void> save(ThemeMode? mode) async {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
-    await preferences.setString(themeModeStorageKey, mode.name);
+    // No chosen mode is stored as no entry, so that nothing is left in the settings which looks like a choice.
+    if (mode == null) {
+      await preferences.remove(themeModeStorageKey);
+    } else {
+      await preferences.setString(themeModeStorageKey, mode.name);
+    }
   }
 }
 
@@ -59,7 +65,7 @@ class InMemoryThemeModeStore implements ThemeModeStore {
   Future<ThemeMode> load() async => _mode;
 
   @override
-  Future<void> save(ThemeMode mode) async {
-    _mode = mode;
+  Future<void> save(ThemeMode? mode) async {
+    _mode = mode ?? ThemeMode.system;
   }
 }
