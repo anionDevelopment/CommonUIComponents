@@ -27,7 +27,7 @@ function compareForSorting(first: string, second: string): number {
 describe('flagOf', () => {
 
   it('derives the flag of a country from its code', () => {
-    // Two regional-indicator-letters: "D" and "E" for germany.
+    // Two regional-indicator-letters: "D" and "E" for Germany.
     expect(flagOf('DE')).toBe('\u{1f1e9}\u{1f1ea}');
     expect(flagOf('JP')).toBe('\u{1f1ef}\u{1f1f5}');
   });
@@ -41,7 +41,7 @@ describe('flagOf', () => {
     expect(flagOf('1!')).toBe('');
   });
 
-  it('shows a country as its flag and its english name', () => {
+  it('shows a country as its flag and its English name', () => {
     expect(labelOf({ code: 'DE', name: 'Germany' })).toBe('\u{1f1e9}\u{1f1ea} Germany');
   });
 });
@@ -65,7 +65,7 @@ describe('allCountries', () => {
     }
   });
 
-  it('is ordered by the english name, which is how it is read', () => {
+  it('is ordered by the English name, which is how it is read', () => {
     const names: string[] = allCountries.map((country) => country.name);
 
     expect(names).toEqual([...names].sort(compareForSorting));

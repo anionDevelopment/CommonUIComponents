@@ -1,10 +1,8 @@
 ## Why
 
 An application which treats the settings of its users as optional has to show that a user did not choose a value.
-The country-selectors and the culture-selectors already show nothing as chosen when they get no selected value, but
-no testcase stated that for a value which is removed afterwards. The darkmode-toggle-button had no such state at
-all: its mode was always one of `system`, `light` and `dark`, so an application could not show that the user did not
-choose a color-scheme.
+The country-selectors and the culture-selectors already show nothing as chosen when they get no selected value, but no testcase stated that for a value which is removed afterwards.
+The darkmode-toggle-button had no such state at all: its mode was always one of `system`, `light` and `dark`, so an application could not show that the user did not choose a color-scheme.
 
 ## What Changes
 

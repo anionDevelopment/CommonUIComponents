@@ -36,7 +36,7 @@ class MatDarkmodeScope extends StatelessWidget {
 
   /// Returns the controller of the closest [MatDarkmodeScope] above [context].
   ///
-  /// Throws if there is none, because a widget which asks for the controller can not do anything sensible without
+  /// Throws if there is none, because a widget which asks for the controller cannot do anything sensible without
   /// it and a silently created second controller would be a different one than the one the application uses.
   static MatDarkmodeController of(BuildContext context) {
     final _MatDarkmodeScopeMarker? marker = context.dependOnInheritedWidgetOfExactType<_MatDarkmodeScopeMarker>();

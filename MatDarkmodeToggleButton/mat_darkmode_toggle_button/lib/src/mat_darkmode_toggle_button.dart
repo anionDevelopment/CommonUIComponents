@@ -7,7 +7,7 @@ import 'mat_darkmode_scope.dart';
 /// Lets the user choose between the three modes [ThemeMode.light], [ThemeMode.system] and [ThemeMode.dark].
 ///
 /// All three modes are visible at the same time and every one of them is reachable with one tap. A two-state
-/// switch is deliberately not used: it can not express [ThemeMode.system], which is the mode most users want,
+/// switch is deliberately not used: it cannot express [ThemeMode.system], which is the mode most users want,
 /// because it follows the setting of their operating-system.
 ///
 /// While no mode is chosen (see [MatDarkmodeController]) none of the three buttons is marked.

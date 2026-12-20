@@ -1,5 +1,5 @@
 /**
- * One country the user can choose: its code and its english name.
+ * One country the user can choose: its code and its English name.
  */
 export interface NgxCountry {
 
@@ -9,7 +9,7 @@ export interface NgxCountry {
    */
   code: string;
 
-  /** The english name of the country, for example "Germany". */
+  /** The English name of the country, for example "Germany". */
   name: string;
 }
 
@@ -36,7 +36,7 @@ export function flagOf(code: string): string {
 }
 
 /**
- * What is shown for `country`: its flag and its english name.
+ * What is shown for `country`: its flag and its English name.
  */
 export function labelOf(country: NgxCountry): string {
   return `${flagOf(country.code)} ${country.name}`;

@@ -4,7 +4,7 @@
   <version>3.0.3</version>
   <codeunitownername>Marius Göcke</codeunitownername>
   <codeunitowneremailaddress>marius.goecke@gmail.com</codeunitowneremailaddress>
-  <properties codeunithastestablesourcecode="true" codeunithasupdatabledependencies="true" throwexceptionifcodeunitfilecannotbevalidated="false" developmentstate="Active development" description="mat_country_selector is a flutter-widget which lets the user choose a country, shown with its flag and its english name.">
+  <properties codeunithastestablesourcecode="true" codeunithasupdatabledependencies="true" throwexceptionifcodeunitfilecannotbevalidated="false" developmentstate="Active development" description="mat_country_selector is a flutter-widget which lets the user choose a country, shown with its flag and its English name.">
     <testsettings minimalcodecoverageinpercent="1" />
     <pipelinedemands />
     <updatesettings>

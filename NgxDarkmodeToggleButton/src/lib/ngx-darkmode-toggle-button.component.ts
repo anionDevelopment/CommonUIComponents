@@ -7,7 +7,7 @@ import { NgxDarkmodeService, ThemeMode } from './ngx-darkmode.service';
  * Lets the user choose between the three modes "light", "system" and "dark".
  *
  * All three modes are visible at the same time and every one of them is reachable with one click. A two-state
- * toggle is deliberately not used: it can not express "system", which is the mode most users want, because it
+ * toggle is deliberately not used: it cannot express "system", which is the mode most users want, because it
  * follows the setting of their operating-system.
  *
  * While no mode is chosen (see "mode" of the NgxDarkmodeService) none of the three buttons is marked.

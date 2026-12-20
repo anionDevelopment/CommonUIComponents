@@ -2,13 +2,16 @@
 
 ## Purpose
 
-`mat_darkmode_toggle_button` is a flutter-widget which lets the user choose the color-scheme of an application between the three modes `system`, `light` and `dark`. The choice is kept over restarts of the application.
+`mat_darkmode_toggle_button` is a flutter-widget which lets the user choose the color-scheme of an application between the three modes `system`, `light` and `dark`.
+The choice is kept over restarts of the application.
 
 ## Idea
 
-Apps and applications usually have a light- and a dark-appearance, and the operating-systems have that setting as well. Most users want the application to simply follow their operating-system, but they also want to be able to overrule that for one application.
+Apps and applications usually have a light- and a dark-appearance, and the operating-systems have that setting as well.
+Most users want the application to simply follow their operating-system, but they also want to be able to override that for one application.
 
-A two-state switch can not express that: it only knows "light" and "dark" and therefore loses exactly the mode which most users want. This widget therefore offers all three modes at the same time, each of them reachable with one tap.
+A two-state switch cannot express that: it only knows "light" and "dark" and therefore loses exactly the mode which most users want.
+This widget therefore offers all three modes at the same time, each of them reachable with one tap.
 
 This package is the flutter-equivalent of [ngx-darkmode-toggle-button](https://www.npmjs.com/package/@aniondev/ngx-darkmode-toggle-button), which does the same for angular-applications.
 
@@ -17,7 +20,8 @@ This package is the flutter-equivalent of [ngx-darkmode-toggle-button](https://w
 ![The widget in the mode light](Other/Reference/Technical/Images/ToggleButtonLight.png)
 ![The widget in the mode dark](Other/Reference/Technical/Images/ToggleButtonDark.png)
 
-The three modes are visible at the same time and the active one is highlighted. In the mode `dark` the same page is dark and the third button is the highlighted one.
+The three modes are visible at the same time and the active one is highlighted.
+In the mode `dark` the same page is dark and the third button is the highlighted one.
 
 ## Requirements
 
@@ -28,7 +32,7 @@ The three modes are visible at the same time and the active one is highlighted. 
 
 The package is published at [pub.dev/packages/mat_darkmode_toggle_button](https://pub.dev/packages/mat_darkmode_toggle_button).
 
-```
+```text
 flutter pub add mat_darkmode_toggle_button
 ```
 
@@ -36,7 +40,8 @@ flutter pub add mat_darkmode_toggle_button
 
 ### 1. Declare the two themes once
 
-The package does not build a theme and does not exchange one at runtime. It only decides which of the two themes the application already declared is used, by setting the `themeMode` of the `MaterialApp`:
+The package does not build a theme and does not exchange one at runtime.
+It only decides which of the two themes the application already declared is used, by setting the `themeMode` of the `MaterialApp`:
 
 ```dart
 MaterialApp(
@@ -47,7 +52,8 @@ MaterialApp(
 )
 ```
 
-Own widgets must take their colors from the theme (`Theme.of(context).colorScheme.onSurface` and so on). A hard-coded color stays as it is when the mode changes.
+The application's own widgets must take their colors from the theme (`Theme.of(context).colorScheme.onSurface` and so on).
+A hard-coded color stays as it is when the mode changes.
 
 ### 2. Load the stored mode before the first frame
 
@@ -98,13 +104,15 @@ AppBar(
 )
 ```
 
-By default the buttons only show their icon, which is what fits into an app-bar. On a settings-page there is usually space for the labels:
+By default the buttons only show their icon, which is what fits into an app-bar.
+On a settings-page there is usually space for the labels:
 
 ```dart
 const MatDarkmodeToggleButton(showLabels: true)
 ```
 
-Every label which is not set shows its translated default-text (see [Translations](#translations)). The labels can be replaced by other texts:
+Every label which is not set shows its translated default-text (see [Translations](#translations)).
+The labels can be replaced by other texts:
 
 ```dart
 MatDarkmodeToggleButton(
@@ -134,7 +142,8 @@ controller.addListener(() {
 await controller.setMode(ThemeMode.dark);
 ```
 
-The mode can also be set to `null` (`await controller.setMode(null);`), which states that no mode is chosen. This is meant for an application which manages the choice itself (for example in the profile of the user) and wants to show that the user did not choose anything: the application then follows the operating-system like in the mode `ThemeMode.system` (the `builder` of the `MatDarkmodeScope` gets `ThemeMode.system`), but the control marks none of its buttons.
+The mode can also be set to `null` (`await controller.setMode(null);`), which states that no mode is chosen.
+This is meant for an application which manages the choice itself (for example in the profile of the user) and wants to show that the user did not choose anything: the application then follows the operating-system like in the mode `ThemeMode.system` (the `builder` of the `MatDarkmodeScope` gets `ThemeMode.system`), but the control marks none of its buttons.
 
 Below a `MatDarkmodeScope` the controller is reached with `MatDarkmodeScope.of(context)`.
 
@@ -147,7 +156,9 @@ Below a `MatDarkmodeScope` the controller is reached with `MatDarkmodeScope.of(c
 | `ThemeMode.dark`           | `ThemeMode.dark`        | always `MaterialApp.darkTheme`, the operating-system is ignored        |
 | `null` (no mode is chosen) | `ThemeMode.system`      | follows the operating-system-theme, no button of the control is marked |
 
-The mode is stored under the key `theme`, by default with `shared_preferences`. A missing or an invalid value is treated as `ThemeMode.system`, which is also the default for a user who did not choose anything yet. While no mode is chosen (`null`) nothing is stored (a `ThemeModeStore` gets `null` passed to `save`); that state is only reached by setting it from code and therefore has to be set again by the application after a restart.
+The mode is stored under the key `theme`, by default with `shared_preferences`.
+A missing or an invalid value is treated as `ThemeMode.system`, which is also the default for a user who did not choose anything yet.
+While no mode is chosen (`null`) nothing is stored (a `ThemeModeStore` gets `null` passed to `save`); that state is only reached by setting it from code and therefore has to be set again by the application after a restart.
 
 Where the mode is stored is a decision of the application, so the store is exchangeable: an application which keeps the settings of its users in its own database or in its backend implements `ThemeModeStore` and passes it to the controller, so that the choice of a user is not bound to one device:
 
@@ -169,7 +180,8 @@ The testcases are located beside them in `mat_darkmode_toggle_button/test`, and 
 
 ## Translations
 
-The default-texts of the widget ("Color scheme", "Light", "System" and "Dark") are translated into every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_flutter(True)` defines. They are generated by `flutter gen-l10n` into the class `MatDarkmodeToggleButtonLocalizations`, so an application which shows the widget registers its delegate:
+The default-texts of the widget ("Color scheme", "Light", "System" and "Dark") are translated into every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_flutter(True)` defines.
+They are generated by `flutter gen-l10n` into the class `MatDarkmodeToggleButtonLocalizations`, so an application which shows the widget registers its delegate:
 
 ```dart
 MaterialApp(
@@ -183,15 +195,18 @@ MaterialApp(
 
 A text which the application passes to the widget itself is shown as it is and is not translated.
 
-`lib/l10n/app_en.arb` defines which texts exist and their english texts. All other arb-files are maintained by `Other/CommonTasks.py` out of the xlf-files in `Other/Resources/Translations` and are not edited by hand.
+`lib/l10n/app_en.arb` defines which texts exist and their English texts.
+All other arb-files are maintained by `Other/CommonTasks.py` out of the xlf-files in `Other/Resources/Translations` and are not edited by hand.
 
 ## Build and test
 
 The codeunit is built and tested by the scripts of the CommonProjectStructure, so by the pipeline of the repository (`task bb` in the repository-root).
 
-Beside the unit-tests there are visual-regression-tests in `mat_darkmode_toggle_button/test/visual_regression`, which compare a screenshot of a demo-page with a baseline-image in `Other/Resources/VisualRegressionBaselines`. They run inside a container so that the result does not depend on the operating-system of the developer, and a plain `flutter test` therefore skips them (see `mat_darkmode_toggle_button/dart_test.yaml`). After an intended change of the appearance the baseline-images are regenerated with `task uvrb`; the two example-images of this readme are generated by the same run.
+Besides the unit-tests, there are visual-regression-tests in `mat_darkmode_toggle_button/test/visual_regression`, which compare a screenshot of a demo-page with a baseline-image in `Other/Resources/VisualRegressionBaselines`.
+They run inside a container so that the result does not depend on the operating-system of the developer, and a plain `flutter test` therefore skips them (see `mat_darkmode_toggle_button/dart_test.yaml`).
+After an intended change of the appearance the baseline-images are regenerated with `task uvrb`; the two example-images of this readme are generated by the same run.
 
-The demo-application is started with `task rd`.
+The demo-application is started with `task rdmatdarkmode`.
 
 ## Further information
 

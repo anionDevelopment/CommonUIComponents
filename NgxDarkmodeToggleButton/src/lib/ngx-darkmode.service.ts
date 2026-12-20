@@ -6,7 +6,7 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 /** The key under which the chosen mode is stored, so that it survives a reload of the page and a new session. */
 export const themeModeStorageKey = 'theme';
 
-/** All values which are accepted as mode. Everything else is treated as "system". */
+/** All values which are accepted as a mode. Everything else is treated as "system". */
 export const themeModes: readonly ThemeMode[] = ['system', 'light', 'dark'];
 
 /**
@@ -48,7 +48,7 @@ export class NgxDarkmodeService {
         this.applyMode(mode);
       }
     });
-    // Reading the stored mode needs the browser-api, which does not exist while the application is rendered on
+    // Reading the stored mode needs the browser-API, which does not exist while the application is rendered on
     // a server. Therefore it happens after the first render and not in the constructor.
     afterNextRender(() => {
       this.mode.set(this.readPersistedMode());

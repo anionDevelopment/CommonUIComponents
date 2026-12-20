@@ -1,5 +1,5 @@
 name: mat_country_selector
-description: "A flutter-widget which lets the user choose a country from the countries of ISO 3166-1, shown with their flag and their english name, based on material design."
+description: "A flutter-widget which lets the user choose a country, shown with its flag and its English name, based on Material Design."
 version: 3.0.3
 repository: https://github.com/anionDevelopment/CommonUIComponents
 homepage: https://github.com/anionDevelopment/CommonUIComponents

@@ -2,7 +2,7 @@
 # the arb-files in lib/l10n. The generation runs automatically on "flutter pub get", "flutter test" and
 # "flutter build" because pubspec.yaml sets "flutter.generate: true".
 #
-# app_en.arb is the template: it defines which texts exist and their english texts. All other arb-files are
+# app_en.arb is the template: it defines which texts exist and their English texts. All other arb-files are
 # maintained by Other/CommonTasks.py (ScriptCollection's organize_translations) out of the xlf-files in
 # Other/Resources/Translations and must not be edited by hand.
 #

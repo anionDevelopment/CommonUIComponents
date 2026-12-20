@@ -2,9 +2,7 @@
 
 ## Purpose
 
-States where the list of every country (`allCountries`) of the country-selectors comes from: from a copy of the
-country-information of the repository CountryInformation, which is the single source of truth for it, so that the
-lists of all code-units are the same and are not maintained by hand.
+States where the list of every country (`allCountries`) of the country-selectors comes from: from a copy of the country-information of the repository CountryInformation, which is the single source of truth for it, so that the lists of all code-units are the same and are not maintained by hand.
 
 ## Requirements
 
@@ -40,7 +38,7 @@ The list SHALL NOT be maintained by hand.
 #### Scenario: The dependencies of a code-unit are updated
 
 - **WHEN** `<codeunit>/Other/UpdateDependencies.py` of a country-selector runs
-- **THEN** its `allCountries` contains exactly the countries of the countries-file, each with the two-letter-code and the english name given there, ordered by the english name
+- **THEN** its `allCountries` contains exactly the countries of the countries-file, each with the two-letter-code and the English name given there, ordered by the English name
 
 #### Scenario: A country is added to the countries-file
 
@@ -54,7 +52,8 @@ The list SHALL NOT be maintained by hand.
 
 ### Requirement: `allCountries` is ordered alphabetically by its display text
 
-The entries of `allCountries` SHALL be ordered alphabetically by their english name: a letter with a diacritic SHALL count as its base letter and upper and lower case SHALL NOT be distinguished. Entries which are equal by this SHALL be ordered by their original text, so that the order does not depend on the locale of the machine which generates the list.
+The entries of `allCountries` SHALL be ordered alphabetically by their English name: a letter with a diacritic SHALL count as its base letter and upper and lower case SHALL NOT be distinguished.
+Entries which are equal by this SHALL be ordered by their original text, so that the order does not depend on the locale of the machine which generates the list.
 
 #### Scenario: A display text contains a letter with a diacritic
 

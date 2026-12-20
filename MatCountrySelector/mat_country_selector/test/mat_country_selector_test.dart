@@ -10,7 +10,7 @@ const List<MatCountry> _someCountries = <MatCountry>[
   MatCountry(code: 'JP', name: 'Japan'),
 ];
 
-/// The latin letters with a diacritic, each mapped to its base letter. Dart has no unicode-normalization in its
+/// The Latin letters with a diacritic, each mapped to its base letter. Dart has no Unicode-normalization in its
 /// core-libraries, so the testcases fold with this table.
 const Map<String, String> _baseLetters = <String, String>{
   'à': 'a', 'á': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'å': 'a', 'ç': 'c', 'è': 'e', 'é': 'e', 'ê': 'e', 'ë': 'e',
@@ -70,7 +70,7 @@ void main() {
 
   group('MatCountry', () {
     test('derives the flag of a country from its code', () {
-      // Two regional-indicator-letters: "D" and "E" for germany.
+      // Two regional-indicator-letters: "D" and "E" for Germany.
       expect(const MatCountry(code: 'DE', name: 'Germany').flag, '\u{1f1e9}\u{1f1ea}');
       expect(const MatCountry(code: 'JP', name: 'Japan').flag, '\u{1f1ef}\u{1f1f5}');
     });
@@ -84,7 +84,7 @@ void main() {
       expect(const MatCountry(code: '1!', name: 'Germany').flag, '');
     });
 
-    test('is shown as its flag and its english name', () {
+    test('is shown as its flag and its English name', () {
       expect(const MatCountry(code: 'DE', name: 'Germany').label, '\u{1f1e9}\u{1f1ea} Germany');
     });
 
@@ -112,7 +112,7 @@ void main() {
       }
     });
 
-    test('is ordered by the english name, which is how it is read', () {
+    test('is ordered by the English name, which is how it is read', () {
       final List<String> names = allCountries.map((country) => country.name).toList();
 
       expect(names, orderedEquals(<String>[...names]..sort(_compareForSorting)));
@@ -163,7 +163,7 @@ void main() {
     testWidgets('shows a country which is not offered as nothing chosen instead of failing', (
       WidgetTester tester,
     ) async {
-      // An application which preselects a country it does not offer any more would otherwise crash the widget.
+      // An application which preselects a country it does not offer anymore would otherwise crash the widget.
       await pumpSelector(tester, selectedCountry: 'IT');
 
       expect(menuOf(tester).initialSelection, isNull);

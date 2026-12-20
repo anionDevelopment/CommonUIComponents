@@ -6,7 +6,7 @@ const String themeModeStorageKey = 'theme';
 
 /// The place the chosen mode is kept between two starts of the application.
 ///
-/// The store is an own abstraction and not simply a call to `shared_preferences`, because where the mode belongs
+/// The store is a separate abstraction and not simply a call to `shared_preferences`, because where the mode belongs
 /// is a decision of the application: an application which keeps the settings of its users in its own database or
 /// in its backend stores the mode there as well, so that the choice of a user is not bound to one device. The
 /// implementation which is used by default is [SharedPreferencesThemeModeStore].
@@ -23,8 +23,8 @@ abstract interface class ThemeModeStore {
 ///
 /// A missing or an unknown value results in [ThemeMode.system]. That is deliberately not an error: a value which
 /// was written by another (for example a newer) version of the application must not prevent the application from
-/// starting, and a user who did not choose anything yet has the same expectation as one whose stored value can
-/// not be interpreted anymore, namely to follow the operating-system.
+/// starting, and a user who did not choose anything yet has the same expectation as one whose stored value
+/// cannot be interpreted anymore, namely to follow the operating-system.
 ThemeMode themeModeFromName(String? name) {
   return ThemeMode.values.firstWhere((ThemeMode mode) => mode.name == name, orElse: () => ThemeMode.system);
 }

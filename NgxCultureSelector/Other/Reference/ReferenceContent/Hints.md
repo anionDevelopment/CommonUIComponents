@@ -38,4 +38,4 @@ Consequences for a change of this codeunit:
 
 ## Usage
 
-The usage of the package is documented in the `ReadMe.md` of the repository.
+The usage of the package is documented in the `ReadMe.md` of this codeunit.

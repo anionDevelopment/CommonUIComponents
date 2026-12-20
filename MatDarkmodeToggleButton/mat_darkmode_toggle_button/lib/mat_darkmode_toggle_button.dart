@@ -1,7 +1,7 @@
 /// A flutter-widget which lets the user choose the color-scheme of an application between the three modes
 /// [ThemeMode.system], [ThemeMode.light] and [ThemeMode.dark].
 ///
-/// See the ReadMe of the repository for how the three parts of this package are put together.
+/// See the readme of this package for how the three parts of this package are put together.
 library;
 
 export 'l10n/mat_darkmode_toggle_button_localizations.dart';

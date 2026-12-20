@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/mat_country_selector_localizations.dart';
 import 'mat_country.dart';
 
-/// Lets the user choose one country, shown with its flag and its english name.
+/// Lets the user choose one country, shown with its flag and its English name.
 ///
 /// The widget offers exactly the countries it is given through [countries] - none more, none less, in the given
 /// order - because which countries are allowed is a decision of the application. An application which wants to
@@ -11,9 +11,9 @@ import 'mat_country.dart';
 /// nationality, a place of residence, a shipping-destination - is the application's business; the widget reports
 /// the code of the country and does nothing else with it.
 ///
-/// The entries can be found by typing: with almost 250 of them, scrolling to "Netherlands" is not a way to pick a
+/// The entries can be found by typing: with almost 200 of them, scrolling to "Netherlands" is not a way to pick a
 /// country, so the underlying [DropdownMenu] filters the list by what was typed - matched against the same text
-/// which is shown, the flag and the english name.
+/// which is shown, the flag and the English name.
 ///
 /// The widget takes the width it is given, like every other material form-field, so it has to be placed somewhere
 /// with a bounded width (for example inside a [SizedBox], an [Expanded] or a [Column]).
@@ -73,7 +73,7 @@ class MatCountrySelector extends StatelessWidget {
   /// The country the menu shows as the chosen one, or `null` if it shows none.
   ///
   /// This is [selectedCountry], but only if [countries] really contains it: a country which is not offered (for
-  /// example because the application preselected one which it does not offer any more) is treated as "nothing is
+  /// example because the application preselected one which it does not offer anymore) is treated as "nothing is
   /// chosen" instead of being shown as a selection which cannot be found in the list.
   String? _chosenCountry() {
     if (selectedCountry == null) {

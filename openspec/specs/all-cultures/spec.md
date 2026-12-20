@@ -2,9 +2,7 @@
 
 ## Purpose
 
-States where the list of every culture (`allCultures`) of the culture-selectors comes from and what it contains:
-every language and every common combination of a language and a country of the country-information of the
-repository, so that the lists of all code-units are the same and are not maintained by hand.
+States where the list of every culture (`allCultures`) of the culture-selectors comes from and what it contains: every language and every common combination of a language and a country of the country-information of the repository, so that the lists of all code-units are the same and are not maintained by hand.
 
 ## Requirements
 
@@ -19,7 +17,8 @@ The files `Languages.csv`, `CommonForeignLanguagesInCountries.csv` and `Countrie
 
 ### Requirement: Every culture-selector takes its list of every culture from the country-information
 
-Every culture-selector (`NgxCultureSelector` and `MatCultureSelector`) SHALL export `allCultures` and SHALL regenerate it from the country-information in its own `<codeunit>/Other/UpdateDependencies.py`. The list SHALL NOT be maintained by hand.
+Every culture-selector (`NgxCultureSelector` and `MatCultureSelector`) SHALL export `allCultures` and SHALL regenerate it from the country-information in its own `<codeunit>/Other/UpdateDependencies.py`.
+The list SHALL NOT be maintained by hand.
 
 #### Scenario: Every language is a culture
 
@@ -43,7 +42,8 @@ Every culture-selector (`NgxCultureSelector` and `MatCultureSelector`) SHALL exp
 
 ### Requirement: `allCultures` is ordered alphabetically by its display text
 
-The entries of `allCultures` SHALL be ordered alphabetically by their label: a letter with a diacritic SHALL count as its base letter and upper and lower case SHALL NOT be distinguished. Entries which are equal by this SHALL be ordered by their original text, so that the order does not depend on the locale of the machine which generates the list.
+The entries of `allCultures` SHALL be ordered alphabetically by their label: a letter with a diacritic SHALL count as its base letter and upper and lower case SHALL NOT be distinguished.
+Entries which are equal by this SHALL be ordered by their original text, so that the order does not depend on the locale of the machine which generates the list.
 
 #### Scenario: A display text contains a letter with a diacritic
 

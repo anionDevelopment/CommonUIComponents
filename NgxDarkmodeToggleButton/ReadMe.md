@@ -2,20 +2,24 @@
 
 ## Purpose
 
-`ngx-darkmode-toggle-button` is an angular-component which lets the user choose the color-scheme of a web-application between the three modes `system`, `light` and `dark`. The choice is kept over reloads and sessions.
+`ngx-darkmode-toggle-button` is an angular-component which lets the user choose the color-scheme of a web-application between the three modes `system`, `light` and `dark`.
+The choice is kept over reloads and sessions.
 
 ## Idea
 
-Apps, web-sites and web-applications usually have a light- and a dark-appearance, and the operating-systems have that setting as well. Most users want the application to simply follow their operating-system, but they also want to be able to overrule that for one application.
+Apps, websites and web-applications usually have a light- and a dark-appearance, and the operating-systems have that setting as well.
+Most users want the application to simply follow their operating-system, but they also want to be able to override that for one application.
 
-A two-state toggle can not express that: it only knows "light" and "dark" and therefore loses exactly the mode which most users want. This component therefore offers all three modes at the same time, each of them reachable with one click.
+A two-state toggle cannot express that: it only knows "light" and "dark" and therefore loses exactly the mode which most users want.
+This component therefore offers all three modes at the same time, each of them reachable with one click.
 
 ## Example
 
 ![The component in the mode light](Other/Reference/Technical/Images/ThemeSwitcherLight.png)
 ![The component in the mode dark](Other/Reference/Technical/Images/ThemeSwitcherDark.png)
 
-The three modes are visible at the same time and the active one is highlighted. In the mode `dark` the same page is dark and the third button is the highlighted one.
+The three modes are visible at the same time and the active one is highlighted.
+In the mode `dark` the same page is dark and the third button is the highlighted one.
 
 ## Requirements
 
@@ -28,7 +32,7 @@ The three modes are visible at the same time and the active one is highlighted. 
 
 The package is published at [npmjs.com/package/@aniondev/ngx-darkmode-toggle-button](https://www.npmjs.com/package/@aniondev/ngx-darkmode-toggle-button).
 
-```
+```text
 npm install @aniondev/ngx-darkmode-toggle-button
 ```
 
@@ -36,7 +40,9 @@ npm install @aniondev/ngx-darkmode-toggle-button
 
 ### 1. Include the theme once
 
-The component does not bring its own theme and does not exchange stylesheets at runtime. It only switches the css-property `color-scheme`, which Material-3 evaluates by itself. Include `mat.theme()` exactly once in your `styles.scss`:
+The component does not bring its own theme and does not exchange stylesheets at runtime.
+It only switches the css-property `color-scheme`, which Material-3 evaluates by itself.
+Include `mat.theme()` exactly once in your `styles.scss`:
 
 ```scss
 @use '@angular/material' as mat;
@@ -55,11 +61,13 @@ body {
 }
 ```
 
-Own components must take their colors from the system-tokens (`var(--mat-sys-on-surface)` and so on). A hard-coded color stays as it is when the scheme changes.
+The application's own components must take their colors from the system-tokens (`var(--mat-sys-on-surface)` and so on).
+A hard-coded color stays as it is when the scheme changes.
 
 ### 2. Set the attribute before the first frame
 
-Without this the page is drawn in the wrong scheme for a moment after a reload. Put this blocking script into the `<head>` of your `index.html`, before all stylesheets:
+Without this the page is drawn in the wrong scheme for a moment after a reload.
+Put this blocking script into the `<head>` of your `index.html`, before all stylesheets:
 
 ```html
 <script>
@@ -72,9 +80,11 @@ The duplication of that logic is intended: the attribute has to be set before th
 
 ### 3. Provide an icon-font
 
-The component shows its three modes as icons of the font `Material Icons` (`light_mode`, `computer` and `dark_mode`). The font is provided by the application, not by this package.
+The component shows its three modes as icons of the font `Material Icons` (`light_mode`, `computer` and `dark_mode`).
+The font is provided by the application, not by this package.
 
-If the font is loaded from a font-provider then its stylesheet usually already assigns the font to the elements. If it is delivered with the application (which makes the appearance independent of an external service) then the assignment has to be made once, because the font-package only contains the font itself:
+If the font is loaded from a font-provider then its stylesheet usually already assigns the font to the elements.
+If it is delivered with the application (which makes the appearance independent of an external service) then the assignment has to be made once, because the font-package only contains the font itself:
 
 ```scss
 mat-icon {
@@ -103,7 +113,8 @@ import { NgxDarkmodeToggleButtonComponent } from '@aniondev/ngx-darkmode-toggle-
 export class ToolbarComponent { }
 ```
 
-Every label which is not set shows its default-text, which is translated by `$localize` (see [Translations](#translations)). The labels can be replaced by other texts:
+Every label which is not set shows its default-text, which is translated by `$localize` (see [Translations](#translations)).
+The labels can be replaced by other texts:
 
 ```html
 <ngx-darkmode-toggle-button
@@ -139,7 +150,8 @@ export class SettingsComponent {
 }
 ```
 
-The mode can also be set to `null`, which states that no mode is chosen. This is meant for an application which manages the choice itself (for example in the profile of the user) and wants to show that the user did not choose anything: the document then follows the operating-system like in the mode `system`, but the control marks none of its buttons.
+The mode can also be set to `null`, which states that no mode is chosen.
+This is meant for an application which manages the choice itself (for example in the profile of the user) and wants to show that the user did not choose anything: the document then follows the operating-system like in the mode `system`, but the control marks none of its buttons.
 
 ## Behavior
 
@@ -150,25 +162,32 @@ The mode can also be set to `null`, which states that no mode is chosen. This is
 | `dark`                     | `dark`                 | `dark`         | always dark, the operating-system is ignored                           |
 | `null` (no mode is chosen) | not set                | `light dark`   | follows the operating-system-theme, no button of the control is marked |
 
-The mode is stored in the `localStorage` under the key `theme`. A missing or an invalid value is treated as `system`, which is also the default for a user who did not choose anything yet. While no mode is chosen (`null`) nothing is stored; that state is only reached by setting it from code and therefore has to be set again by the application after a reload of the page.
+The mode is stored in the `localStorage` under the key `theme`.
+A missing or an invalid value is treated as `system`, which is also the default for a user who did not choose anything yet.
+While no mode is chosen (`null`) nothing is stored; that state is only reached by setting it from code and therefore has to be set again by the application after a reload of the page.
 
 With server-side-rendering or prerendering neither `localStorage` nor `window` is touched while the service is constructed: the stored value is read in `afterNextRender`.
 
 ## Translations
 
-The default-texts of the component ("Color scheme", "Light", "System" and "Dark") are marked with `$localize`, so the application which uses the component has to load `@angular/localize/init` (for example as polyfill) and translates them like its own texts. A text which the application passes to the component itself is shown as it is.
+The default-texts of the component ("Color scheme", "Light", "System" and "Dark") are marked with `$localize`, so the application which uses the component has to load `@angular/localize/init` (for example as a polyfill) and translate them like its own texts.
+A text which the application passes to the component itself is shown as it is.
 
-The texts of the component are extracted into `Other/Resources/Translations` (`npm run extract-translations`), and `Other/CommonTasks.py` creates and synchronizes the translation-files for every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_angular(True)` defines. The xlf-files are not edited by hand.
+The texts of the component are extracted into `Other/Resources/Translations` (`npm run extract-translations`), and `Other/CommonTasks.py` creates and synchronizes the translation-files for every culture of the list which ScriptCollection's `GeneralUtilities.get_common_supported_ui_languages_for_angular(True)` defines.
+The xlf-files are not edited by hand.
 
 ## Development
 
-This repository implements the common project structure. The whole pipeline (build, linting, testcases) runs with:
+This repository implements the common project structure.
+The whole pipeline (build, linting, testcases) runs with:
 
-```
+```text
 task bb
 ```
 
-The repository contains a small demo-application which shows the component (it is not part of the published package). It is started with `task rd` and it is also what the visual-regression-tests take their screenshots of. After an intended change of the appearance the baseline-screenshots are regenerated with `task uvrb`.
+The repository contains a small demo-application which shows the component (it is not part of the published package).
+It is started with `task rdngxdarkmode` and it is also what the visual-regression-tests take their screenshots of.
+After an intended change of the appearance the baseline-screenshots are regenerated with `task uvrb`.
 
 ## License
 

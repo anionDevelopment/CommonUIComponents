@@ -47,7 +47,7 @@ Consequences for a change of this codeunit:
 The codeunit has two kinds of testcases, and they are executed separately:
 
 - The widget-tests in `mat_culture_selector/test` are executed by every `flutter test` and by `Other/QualityCheck/RunTestcases.py`.
-- The visual-regression-tests in `mat_culture_selector/test/visual_regression` render the widget and compare the result with the baseline-images in `Other/Resources/VisualRegressionBaselines`. They are skipped by a plain `flutter test` (see `mat_culture_selector/dart_test.yaml`) and are executed inside a container instead (see `Other/QualityCheck/VisualRegressionContainer.py`), because the rendered image is only reproducible in a defined environment. The same baseline-images are the example-pictures of the readme of the repository.
+- The visual-regression-tests in `mat_culture_selector/test/visual_regression` render the widget and compare the result with the baseline-images in `Other/Resources/VisualRegressionBaselines`. They are skipped by a plain `flutter test` (see `mat_culture_selector/dart_test.yaml`) and are executed inside a container instead (see `Other/QualityCheck/VisualRegressionContainer.py`), because the rendered image is only reproducible in a defined environment. The same baseline-images are the example-pictures of the readme of this codeunit.
 
 After an intended change of the appearance the baseline-images have to be regenerated with `task UpdateVisualRegressionBaselines` and have to be committed together with the change which caused them.
 

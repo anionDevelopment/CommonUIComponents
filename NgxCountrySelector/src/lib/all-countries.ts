@@ -2,10 +2,10 @@
 import { NgxCountry } from './ngx-country';
 
 /**
- * Every country of the countries-file of the repository, ordered by its english name.
+ * Every country of the countries-file of the repository, ordered by its English name.
  *
  * An application passes this list to `NgxCountrySelectorComponent` explicitly to offer every country. It is data,
- * not logic: it states which countries exist and what they are called in english, and nothing else.
+ * not logic: it states which countries exist and what they are called in English, and nothing else.
  */
 export const allCountries: readonly NgxCountry[] = [
   { code: 'AF', name: 'Afghanistan' },

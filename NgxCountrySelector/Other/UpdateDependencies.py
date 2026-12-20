@@ -17,7 +17,7 @@ def sort_key(text: str) -> tuple[str, str]:
 def read_countries(tf: TFCPS_CodeUnitSpecific_NodeJS_Functions) -> list[tuple[str, str]]:
     """Returns (code, name) of every country of "<repository>/Other/Resources/CountryInformation/Countries.csv", ordered by name.
 
-    That file is the single source of truth of the list "allCountries". Its columns are: english name; two-letter-code
+    That file is the single source of truth of the list "allCountries". Its columns are: English name; two-letter-code
     of ISO 3166-1; official name; three-letter-code; flag. Only the first two are used, the flag is derived from the
     code by the component itself."""
     countries_file: str = os.path.join(tf.get_repository_folder(), "Other", "Resources", "CountryInformation", "Countries.csv")
@@ -39,10 +39,10 @@ def update_all_countries(tf: TFCPS_CodeUnitSpecific_NodeJS_Functions) -> None:
         "import { NgxCountry } from './ngx-country';",
         "",
         "/**",
-        " * Every country of the countries-file of the repository, ordered by its english name.",
+        " * Every country of the countries-file of the repository, ordered by its English name.",
         " *",
         " * An application passes this list to `NgxCountrySelectorComponent` explicitly to offer every country. It is data,",
-        " * not logic: it states which countries exist and what they are called in english, and nothing else.",
+        " * not logic: it states which countries exist and what they are called in English, and nothing else.",
         " */",
         "export const allCountries: readonly NgxCountry[] = [",
     ]

@@ -7,8 +7,8 @@ import 'theme_mode_store.dart';
 ///
 /// The mode is applied by the `themeMode` of the `MaterialApp` of the application and by nothing else (see
 /// `MatDarkmodeScope`), so neither a second theme nor an exchange of a theme at runtime is required. The mode
-/// [ThemeMode.system] lets flutter decide, which is why it follows the operating-system - including a change of
-/// the system-preference while the application is running, because flutter re-evaluates the platform-brightness
+/// [ThemeMode.system] lets Flutter decide, which is why it follows the operating-system - including a change of
+/// the system-preference while the application is running, because Flutter re-evaluates the platform-brightness
 /// by itself.
 ///
 /// The mode can also be "no mode is chosen" (`null`). That state is only reached by passing `null` to [setMode]. It

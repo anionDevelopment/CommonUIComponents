@@ -24,7 +24,7 @@ The codeunit contains one dart-package, `mat_country_selector`, which is publish
 The package consists of three parts only:
 
 - `MatCountrySelector`, the widget which lets the user choose one country.
-- `MatCountry`, the type which describes one country: its two-letter-code, its english name and its flag.
+- `MatCountry`, the type which describes one country: its two-letter-code, its English name and its flag.
 - `allCountries`, the list of every country of `<repository>/Other/Resources/CountryInformation/Countries.csv` (generated from it by `Other/UpdateDependencies.py`), which an application passes explicitly to offer every country.
 
 All three are exported by `lib/mat_country_selector.dart`, which is the entry-file of the package.
@@ -45,6 +45,8 @@ All three are exported by `lib/mat_country_selector.dart`, which is the entry-fi
 
 ## Building and testing
 
-`scbuildcodeunits` builds everything; the task `task bb` does the same. `task rd` starts the example-application in a browser; `task uvrb` regenerates the baseline-images of the visual-regression-tests after an intended change of the appearance.
+`scbuildcodeunits` builds everything; the task `task bb` does the same.
+`task rdmatcountry` starts the example-application in a browser; `task uvrb` regenerates the baseline-images of the visual-regression-tests after an intended change of the appearance.
 
-The build has no compiled result: a dart-package is published as sourcecode. `Other/Build/Build.py` therefore builds no target and only completes the sourcecode-artifacts with the readme of the code-unit, the license of the repository and its changelog.
+The build has no compiled result: a dart-package is published as sourcecode.
+`Other/Build/Build.py` therefore builds no target and only completes the sourcecode-artifacts with the readme of the code-unit, the license of the repository and its changelog.

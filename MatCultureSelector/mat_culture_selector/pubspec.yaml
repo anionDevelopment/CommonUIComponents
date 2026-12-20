@@ -1,5 +1,5 @@
 name: mat_culture_selector
-description: "A flutter-widget which lets the user choose a culture from a configurable list of cultures, based on material design."
+description: "A flutter-widget which lets the user choose a culture from a configurable list of cultures, based on Material Design."
 version: 3.0.3
 repository: https://github.com/anionDevelopment/CommonUIComponents
 homepage: https://github.com/anionDevelopment/CommonUIComponents

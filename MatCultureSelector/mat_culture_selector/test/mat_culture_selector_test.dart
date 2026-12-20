@@ -49,7 +49,7 @@ DropdownButton<String> _dropdownOf(WidgetTester tester) {
   return tester.widget<DropdownButton<String>>(find.byType(DropdownButton<String>));
 }
 
-/// The latin letters with a diacritic, each mapped to its base letter. Dart has no unicode-normalization in its
+/// The Latin letters with a diacritic, each mapped to its base letter. Dart has no Unicode-normalization in its
 /// core-libraries, so the testcases fold with this table.
 const Map<String, String> _baseLetters = <String, String>{
   'à': 'a', 'á': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'å': 'a', 'ç': 'c', 'è': 'e', 'é': 'e', 'ê': 'e', 'ë': 'e',

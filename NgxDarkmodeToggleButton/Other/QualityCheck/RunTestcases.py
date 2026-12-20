@@ -7,7 +7,7 @@ def run_testcases():
     tf.run_testcases()
     # Besides the unit-tests this codeunit has visual-regression-tests: they open the demo-application and
     # compare a screenshot of it with the baseline of the same browser. That is what makes an unintended change
-    # of the appearance of the component visible, which a unit-test can not detect.
+    # of the appearance of the component visible, which a unit-test cannot detect.
     TFCPS_VisualRegressionTests(tf).run(False)
 
 

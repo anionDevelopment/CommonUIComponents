@@ -51,7 +51,7 @@ void main() {
       }
     });
 
-    test('treats a value which can not be interpreted as "system" instead of failing', () async {
+    test('treats a value which cannot be interpreted as "system" instead of failing', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{themeModeStorageKey: 'sepia'});
       expect(await store.load(), ThemeMode.system);
     });

@@ -15,7 +15,7 @@ def sort_key(text: str) -> tuple[str, str]:
 
 
 def read_csv(tf: TFCPS_CodeUnitSpecific_NodeJS_Functions, file_name: str) -> list[list[str]]:
-    """Returns the rows of "<repository>/Other/Resources/CountryInformation/<file_name>", each as list of its trimmed columns."""
+    """Returns the rows of "<repository>/Other/Resources/CountryInformation/<file_name>", each as a list of its trimmed columns."""
     file: str = os.path.join(tf.get_repository_folder(), "Other", "Resources", "CountryInformation", file_name)
     GeneralUtilities.assert_file_exists(file)
     with open(file, encoding="utf-8", newline="") as opened_file:
@@ -26,11 +26,11 @@ def read_cultures(tf: TFCPS_CodeUnitSpecific_NodeJS_Functions) -> list[tuple[str
     """Returns (culture, label) of every culture of "allCultures", ordered by label.
 
     The files of "<repository>/Other/Resources/CountryInformation" are the single source of truth of "allCultures":
-    - every language of "Languages.csv" (columns: english name; two-letter-code; three-letter-code) is one culture,
+    - every language of "Languages.csv" (columns: English name; two-letter-code; three-letter-code) is one culture,
       for example ("de", "German");
     - every combination of a language and a country of "CommonForeignLanguagesInCountries.csv" (columns:
       three-letter-code of the language; comma-separated two-letter-codes of the countries) is one culture as well,
-      for example ("de-AT", "German (Austria)"), whose country-name is taken from "Countries.csv" (columns: english
+      for example ("de-AT", "German (Austria)"), whose country-name is taken from "Countries.csv" (columns: English
       name; two-letter-code; ...).
     A culture-identifier which would occur twice (because two languages share a two-letter-code) or a language or
     country which is referenced but not defined lets the generation fail instead of producing a wrong list."""
