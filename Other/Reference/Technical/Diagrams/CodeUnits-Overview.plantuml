@@ -4,7 +4,7 @@ title CodeUnits of CommonUIComponents
 
 [MatCountrySelector]
 note as MatCountrySelectorNote
-  mat_country_selector is a flutter-widget which lets the user choose a country, shown with its flag and its english name.
+  mat_country_selector is a flutter-widget which lets the user choose a country, shown with its flag and its English name.
 end note
 MatCountrySelector .. MatCountrySelectorNote
 
@@ -22,7 +22,7 @@ MatDarkmodeToggleButton .. MatDarkmodeToggleButtonNote
 
 [NgxCountrySelector]
 note as NgxCountrySelectorNote
-  ngx-country-selector is an angular-component which lets the user choose a country, shown with its flag and its english name.
+  ngx-country-selector is an angular-component which lets the user choose a country, shown with its flag and its English name.
 end note
 NgxCountrySelector .. NgxCountrySelectorNote
 
