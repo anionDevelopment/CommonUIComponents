@@ -19,7 +19,7 @@ def update_readme_pictures(tf: TFCPS_CodeUnitSpecific_Flutter_Functions) -> None
 
     The readme-pictures are deliberately the very same images the visual-regression-tests compare against: a
     picture which is maintained separately would show a state of the widget which does not exist anymore as soon
-    as the appearance changes, while this one can not drift apart from what the tests assert.
+    as the appearance changes, while this one cannot drift apart from what the tests assert.
     """
     source_folder: str = os.path.join(tf.get_codeunit_folder(), "Other", "Resources", "VisualRegressionBaselines")
     target_folder: str = os.path.join(tf.get_codeunit_folder(), "Other", "Reference", "Technical", "Images")

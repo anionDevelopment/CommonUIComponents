@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mat_culture_selector/mat_culture_selector.dart';
 
 void main() {
@@ -13,6 +13,7 @@ class ExampleApplication extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatCultureSelectorLocalizations.delegate],
       title: 'mat_culture_selector',
       theme: ThemeData(colorSchemeSeed: Colors.blue),
       home: const ExamplePage(),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mat_darkmode_toggle_button/mat_darkmode_toggle_button.dart';
 
@@ -21,6 +21,18 @@ void main() {
 
     test('declares exactly the three modes of the specification', () {
       expect(ThemeMode.values, <ThemeMode>[ThemeMode.system, ThemeMode.light, ThemeMode.dark]);
+    });
+
+    test('can be set to no chosen mode, which keeps nothing in the store', () async {
+      final InMemoryThemeModeStore store = InMemoryThemeModeStore();
+      final MatDarkmodeController controller = MatDarkmodeController(store: store);
+      addTearDown(controller.dispose);
+      await controller.setMode(ThemeMode.dark);
+
+      await controller.setMode(null);
+
+      expect(controller.value, isNull);
+      expect(await store.load(), ThemeMode.system);
     });
 
     test('notifies its listeners when the mode changes', () async {

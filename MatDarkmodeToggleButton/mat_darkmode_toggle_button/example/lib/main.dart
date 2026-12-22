@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mat_darkmode_toggle_button/mat_darkmode_toggle_button.dart';
 
 /// The application which is used to look at the widget. It is not part of the published package in the sense that
@@ -26,6 +26,7 @@ class DemoApplication extends StatelessWidget {
     return MatDarkmodeScope(
       controller: controller,
       builder: (BuildContext context, ThemeMode mode) => MaterialApp(
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatDarkmodeToggleButtonLocalizations.delegate],
         title: 'mat_darkmode_toggle_button',
         theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
         darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue, brightness: Brightness.dark)),

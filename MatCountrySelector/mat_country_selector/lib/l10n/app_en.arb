@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "label": "Country",
+  "@label": {
+    "description": "The label of the country-selector."
+  }
+}

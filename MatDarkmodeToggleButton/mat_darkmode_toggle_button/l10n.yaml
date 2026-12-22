@@ -1,0 +1,30 @@
+# Configures "flutter gen-l10n", which generates the class MatDarkmodeToggleButtonLocalizations (lib/l10n/mat_darkmode_toggle_button_localizations*.dart) out of
+# the arb-files in lib/l10n. The generation runs automatically on "flutter pub get", "flutter test" and
+# "flutter build" because pubspec.yaml sets "flutter.generate: true".
+#
+# app_en.arb is the template: it defines which texts exist and their English texts. All other arb-files are
+# maintained by Other/CommonTasks.py (ScriptCollection's organize_translations) out of the xlf-files in
+# Other/Resources/Translations and must not be edited by hand.
+#
+# The class has a name of its own (and not the default-name "AppLocalizations"), because it is part of the public
+# api of this package: an application which uses it registers MatDarkmodeToggleButtonLocalizations.delegate next to its own localizations.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: mat_darkmode_toggle_button_localizations.dart
+output-class: MatDarkmodeToggleButtonLocalizations
+# "en" is the fallback-language: a culture whose language is not available at all resolves to "en" because Flutter
+# falls back to the first supported locale.
+preferred-supported-locales:
+  - en
+nullable-getter: false
+
+# Every generated localization-file starts with this comment, which takes it out of the test-coverage of the codeunit
+# ("flutter test --coverage" honors it). Those files are generated and hold one getter per translatable text for every
+# language, so their lines would decide the coverage of the codeunit instead of the code which is really written here.
+# The second line of the header suppresses the deprecation-info of the analyzer about GlobalMaterialLocalizations and
+# GlobalCupertinoLocalizations: "flutter gen-l10n" (Flutter 3.50.1) still generates the list "localizationsDelegates"
+# with those classes from flutter_localizations, which are deprecated since material_ui and cupertino_ui were moved out
+# of the SDK. The generated file cannot be changed by hand, so the deprecation has to be fixed in the template of
+# "flutter gen-l10n" in the Flutter-SDK. Applications which use material_ui register the delegates of material_ui
+# themselves (see ReadMe.md, section "Translations").
+header: "// coverage:ignore-file\n// ignore_for_file: deprecated_member_use"

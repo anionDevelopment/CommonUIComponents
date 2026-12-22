@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NgxCountrySelectorComponent } from '../src/public-api';
+import { NgxCountry, NgxCountrySelectorComponent, allCountries } from '../src/public-api';
 
 /**
  * The application which is used to look at the component. It is not part of the published package.
@@ -13,6 +13,8 @@ import { NgxCountrySelectorComponent } from '../src/public-api';
   styleUrl: './demo.component.scss',
 })
 export class DemoComponent {
+
+  protected readonly countries: readonly NgxCountry[] = allCountries;
 
   protected chosenCountry: string | undefined;
 

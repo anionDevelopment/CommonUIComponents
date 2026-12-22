@@ -33,7 +33,7 @@ def update_artifact(tf: TFCPS_CodeUnitSpecific_NodeJS_Functions) -> None:
     GeneralUtilities.assert_folder_exists(package_folder)
 
     # On npmjs.com the readme is not shown in the context of the repository, so a relative link (for example the
-    # one of the example-screenshot) can not be resolved there and the image would stay invisible. Therefore the
+    # one of the example-screenshot) cannot be resolved there and the image would stay invisible. Therefore the
     # links which point into the repository are made absolute. The address is taken from the
     # product-information-file, so that a rename of the repository does not have to be repeated here.
     # Example: "https://github.com/anionDevelopment/CommonUIComponents" becomes

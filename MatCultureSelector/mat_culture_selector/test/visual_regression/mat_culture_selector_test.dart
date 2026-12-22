@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mat_culture_selector/mat_culture_selector.dart';
 
@@ -17,6 +17,7 @@ const List<MatCultureOption> _cultures = <MatCultureOption>[
 /// the example-picture of the readme without being cropped afterwards.
 Widget _applicationWithTheCultureSelector(ThemeData theme) {
   return MaterialApp(
+    localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatCultureSelectorLocalizations.delegate],
     debugShowCheckedModeBanner: false,
     theme: theme,
     home: Scaffold(

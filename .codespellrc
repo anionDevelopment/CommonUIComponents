@@ -1,7 +1,12 @@
 [codespell]
-# package-lock.json files are auto-generated and contain base64-encoded
-# integrity hashes (e.g. "...6gZ+bU+WyI..." or "...DG7RKL/vEw...") which
+# The files are passed explicitly to codespell (sclinting passes every file which is not git-ignored),
+# and in this case a skip-pattern is matched against the whole path ("./<folder>/<file>").
+# So every skip-pattern must start with "./" or "*/", a plain file-name like "package-lock.json" does not match.
+# package-lock.json files are auto-generated and contain base64-encoded integrity hashes which
 # codespell misinterprets as typos. These files should not be spell-checked.
 # Generated artifacts, build output, dependencies and caches are excluded as
 # they are not hand-written source.
-skip = ./.git,package-lock.json,*/Other/Artifacts,*/Other/Resources/Artifacts,Other/Resources/Artifacts,Other/Logs,*/Other/Logs,*/node_modules,*/.angular,*/coverage,*.min.js,*.min.css,*.map,*.svg,*.woff,*.woff2,*.ttf,*.eot
+# The country- and language-tables contain ISO-3166/ISO-639 codes which are no English words.
+skip = ./.git,*/package-lock.json,*/Other/Artifacts,*/Other/Resources/Artifacts,./Other/Resources/Artifacts,./Other/Logs,*/Other/Logs,*/node_modules,*/.angular,*/coverage,*.min.js,*.min.css,*.map,*.svg,*.woff,*.woff2,*.ttf,*.eot,*/CountryInformation/*.csv
+# ISO-639 language-codes (for example "nd", "te") are used in file-names and translation-files; they are no typos.
+ignore-words-list = nd,te

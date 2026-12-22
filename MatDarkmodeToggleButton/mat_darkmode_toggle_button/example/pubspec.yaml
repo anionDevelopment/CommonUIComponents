@@ -5,12 +5,13 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.9.0
-  flutter: '>=3.35.0'
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: 1.13.0
   # The package this example demonstrates. It is used from the source-code beside it and not from pub.dev, so
   # that the example always shows the current state of the package and not the last published one.
   mat_darkmode_toggle_button:

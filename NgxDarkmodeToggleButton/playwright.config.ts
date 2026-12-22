@@ -11,7 +11,7 @@ export const applicationPort = 4200;
 export const applicationUrl = `http://localhost:${applicationPort}`;
 
 /*
- * Amount of pixels a screenshot is allowed to differ from its baseline. The value is small enough to detect a
+ * Number of pixels a screenshot is allowed to differ from its baseline. The value is small enough to detect a
  * real change of the layout or of a color (which affects several thousand pixels) and large enough to tolerate
  * the antialiasing-noise which occurs when the same page is rendered twice.
  */

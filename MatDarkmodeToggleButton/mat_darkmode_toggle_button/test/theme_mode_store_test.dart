@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mat_darkmode_toggle_button/mat_darkmode_toggle_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,7 +51,7 @@ void main() {
       }
     });
 
-    test('treats a value which can not be interpreted as "system" instead of failing', () async {
+    test('treats a value which cannot be interpreted as "system" instead of failing', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{themeModeStorageKey: 'sepia'});
       expect(await store.load(), ThemeMode.system);
     });
@@ -61,6 +61,14 @@ void main() {
       await store.save(ThemeMode.dark);
       final SharedPreferences preferences = await SharedPreferences.getInstance();
       expect(preferences.getString(themeModeStorageKey), 'dark');
+    });
+
+    test('keeps nothing when no mode is chosen', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{themeModeStorageKey: 'dark'});
+      await store.save(null);
+      final SharedPreferences preferences = await SharedPreferences.getInstance();
+      expect(preferences.containsKey(themeModeStorageKey), isFalse);
+      expect(await store.load(), ThemeMode.system);
     });
 
     test('reads back every mode it stored', () async {

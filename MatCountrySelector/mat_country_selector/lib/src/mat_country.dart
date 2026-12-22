@@ -1,16 +1,16 @@
 import 'package:flutter/foundation.dart';
 
-/// One country the user can choose: its code, its english name and the flag which belongs to that code.
+/// One country the user can choose: its code, its English name and the flag which belongs to that code.
 @immutable
 class MatCountry {
   /// The two-letter-code of the country as ISO 3166-1 defines it, in upper case - for example "DE", "GB" or "JP".
   /// This is the value the `onCountrySelected`-callback of the country-selector reports.
   final String code;
 
-  /// The english name of the country, for example "Germany".
+  /// The English name of the country, for example "Germany".
   final String name;
 
-  /// Creates the country [code] with the english name [name].
+  /// Creates the country [code] with the English name [name].
   const MatCountry({required this.code, required this.name});
 
   /// The flag of this country as an emoji, derived from [code] rather than shipped as a picture.
@@ -27,7 +27,7 @@ class MatCountry {
     return String.fromCharCodes(code.toUpperCase().codeUnits.map((letter) => _firstRegionalIndicator + letter - _a));
   }
 
-  /// What is shown for this country: its flag and its english name.
+  /// What is shown for this country: its flag and its English name.
   String get label => '$flag $name';
 
   static const int _firstRegionalIndicator = 0x1f1e6;

@@ -22,6 +22,12 @@ describe('NgxDarkmodeService', () => {
     }
   });
 
+  it('can be set to no chosen mode', () => {
+    service.mode.set('dark');
+    service.mode.set(null);
+    expect(service.mode()).toBeNull();
+  });
+
   it('declares exactly the three modes of the specification', () => {
     expect(themeModes).toEqual(['system', 'light', 'dark']);
   });

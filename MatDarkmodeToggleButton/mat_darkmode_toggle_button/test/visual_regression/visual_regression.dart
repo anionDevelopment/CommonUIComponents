@@ -20,7 +20,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:mat_darkmode_toggle_button/mat_darkmode_toggle_button.dart';
@@ -29,7 +29,7 @@ import 'package:path/path.dart' as path;
 /// The tag every visual-regression-testcase has to be declared with. See the library-comment above.
 const String visualRegressionTestTag = 'visual-regression';
 
-/// Amount of pixels (after the downscaling described at [_downscaleFactor]) a screenshot is allowed to differ from
+/// Number of pixels (after the downscaling described at [_downscaleFactor]) a screenshot is allowed to differ from
 /// its baseline. Chosen as a compromise: small enough to catch a real change of layout or color (which affects
 /// whole regions, i.e. hundreds to thousands of downscaled pixels), large enough to tolerate the antialiasing- and
 /// JPEG-compression-noise which remains even between two renders of the exact same widget-tree.
@@ -92,6 +92,7 @@ class _DemoPage extends StatelessWidget {
     return MatDarkmodeScope(
       controller: controller,
       builder: (BuildContext context, ThemeMode mode) => MaterialApp(
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatDarkmodeToggleButtonLocalizations.delegate],
         debugShowCheckedModeBanner: false,
         theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue), fontFamily: 'Roboto'),
         darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue, brightness: Brightness.dark), fontFamily: 'Roboto'),

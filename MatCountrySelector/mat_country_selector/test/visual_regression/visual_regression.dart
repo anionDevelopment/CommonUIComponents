@@ -16,7 +16,7 @@
 /// `--tags visual-regression --run-skipped` instead (see `dart_test.yaml`).
 ///
 /// The baseline-images are additionally the example-pictures of the readme (see
-/// `Other/QualityCheck/UpdateVisualRegressionBaselines.py`), which is why they are stored losslessly as png and
+/// `Other/QualityCheck/UpdateVisualRegressionBaselines.py`), which is why they are stored losslessly as PNG and
 /// why every testcase renders the widget on a surface which shows nothing but the widget itself.
 library;
 
@@ -24,7 +24,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as path;
@@ -32,7 +32,7 @@ import 'package:path/path.dart' as path;
 /// The tag every visual-regression-testcase has to be declared with. See the library-comment above.
 const String visualRegressionTestTag = 'visual-regression';
 
-/// Amount of pixels (after the downscaling described at [_downscaleFactor]) a rendered image is allowed to differ
+/// Number of pixels (after the downscaling described at [_downscaleFactor]) a rendered image is allowed to differ
 /// from its baseline. Chosen as a compromise: small enough to catch a real change of layout or color (which
 /// affects whole regions, so hundreds of downscaled pixels), large enough to tolerate the antialiasing-noise which
 /// remains even between two renders of the exact same widget-tree.
@@ -100,7 +100,7 @@ Future<void> expectWidgetToLookLikeBaseline(
   });
   final img.Image? rendered = img.decodePng(renderedBytes!.buffer.asUint8List());
   if (rendered == null) {
-    fail('The image of "$baselineName" could not be decoded as a png-image, which should be impossible.');
+    fail('The image of "$baselineName" could not be decoded as a PNG-image, which should be impossible.');
   }
 
   final File baselineFile = File(path.join(_baselinesDirectory().path, '$baselineName.png'));
@@ -119,7 +119,7 @@ Future<void> expectWidgetToLookLikeBaseline(
   }
   final img.Image? baseline = img.decodePng(baselineFile.readAsBytesSync());
   if (baseline == null) {
-    fail('The baseline-image "${baselineFile.path}" could not be decoded as a png-image.');
+    fail('The baseline-image "${baselineFile.path}" could not be decoded as a PNG-image.');
   }
 
   if (rendered.width != baseline.width || rendered.height != baseline.height) {

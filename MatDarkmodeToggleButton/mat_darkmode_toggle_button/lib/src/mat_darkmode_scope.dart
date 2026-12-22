@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'mat_darkmode_controller.dart';
 
@@ -29,11 +29,14 @@ class MatDarkmodeScope extends StatelessWidget {
   final MatDarkmodeController controller;
 
   /// Creates the widgets below this scope. It is called again whenever the mode changes.
+  ///
+  /// It gets the mode which has to be applied. While no mode is chosen that is [ThemeMode.system], because an
+  /// application whose user did not choose anything follows the operating-system.
   final Widget Function(BuildContext context, ThemeMode mode) builder;
 
   /// Returns the controller of the closest [MatDarkmodeScope] above [context].
   ///
-  /// Throws if there is none, because a widget which asks for the controller can not do anything sensible without
+  /// Throws if there is none, because a widget which asks for the controller cannot do anything sensible without
   /// it and a silently created second controller would be a different one than the one the application uses.
   static MatDarkmodeController of(BuildContext context) {
     final _MatDarkmodeScopeMarker? marker = context.dependOnInheritedWidgetOfExactType<_MatDarkmodeScopeMarker>();
@@ -49,13 +52,13 @@ class MatDarkmodeScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
+    return ValueListenableBuilder<ThemeMode?>(
       valueListenable: controller,
-      builder: (BuildContext context, ThemeMode mode, Widget? child) => _MatDarkmodeScopeMarker(
+      builder: (BuildContext context, ThemeMode? mode, Widget? child) => _MatDarkmodeScopeMarker(
         controller: controller,
         // The builder is called below the marker and not beside it, so that the widgets it creates can already
         // find the controller with "MatDarkmodeScope.of".
-        child: Builder(builder: (BuildContext context) => builder(context, mode)),
+        child: Builder(builder: (BuildContext context) => builder(context, mode ?? ThemeMode.system)),
       ),
     );
   }

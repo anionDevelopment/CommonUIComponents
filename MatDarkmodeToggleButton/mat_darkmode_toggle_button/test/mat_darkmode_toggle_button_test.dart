@@ -1,10 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mat_darkmode_toggle_button/mat_darkmode_toggle_button.dart';
 
 /// Wraps [child] into the smallest application a material-widget needs to be shown in a testcase.
 Widget _applicationWith(Widget child) {
-  return MaterialApp(home: Scaffold(body: Center(child: child)));
+  return MaterialApp(
+    localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatDarkmodeToggleButtonLocalizations.delegate],
+    home: Scaffold(body: Center(child: child)),
+  );
 }
 
 void main() {
@@ -36,6 +39,37 @@ void main() {
       expect(button.selected, <ThemeMode>{ThemeMode.dark});
     });
 
+    testWidgets('marks no mode while no mode is chosen', (WidgetTester tester) async {
+      await controller.setMode(ThemeMode.dark);
+      await tester.pumpWidget(_applicationWith(MatDarkmodeToggleButton(controller: controller)));
+
+      await controller.setMode(null);
+      await tester.pumpAndSettle();
+
+      final SegmentedButton<ThemeMode> button = tester.widget(find.byType(SegmentedButton<ThemeMode>));
+      expect(button.selected, isEmpty);
+    });
+
+    testWidgets('lets the user choose a mode while no mode is chosen', (WidgetTester tester) async {
+      await controller.setMode(null);
+      await tester.pumpWidget(_applicationWith(MatDarkmodeToggleButton(controller: controller)));
+
+      await tester.tap(find.byIcon(Icons.computer));
+      await tester.pumpAndSettle();
+
+      expect(controller.value, ThemeMode.system);
+    });
+
+    testWidgets('keeps the chosen mode when the user chooses it again', (WidgetTester tester) async {
+      await controller.setMode(ThemeMode.dark);
+      await tester.pumpWidget(_applicationWith(MatDarkmodeToggleButton(controller: controller)));
+
+      await tester.tap(find.byIcon(Icons.dark_mode));
+      await tester.pumpAndSettle();
+
+      expect(controller.value, ThemeMode.dark);
+    });
+
     testWidgets('changes the mode when the user chooses another one', (WidgetTester tester) async {
       await tester.pumpWidget(_applicationWith(MatDarkmodeToggleButton(controller: controller)));
       await tester.tap(find.byIcon(Icons.dark_mode));
@@ -65,6 +99,7 @@ void main() {
         MatDarkmodeScope(
           controller: controller,
           builder: (BuildContext context, ThemeMode mode) => MaterialApp(
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[MatDarkmodeToggleButtonLocalizations.delegate],
             themeMode: mode,
             home: const Scaffold(body: Center(child: MatDarkmodeToggleButton())),
           ),

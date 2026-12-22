@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Runs before every test-file of this package.
 ///
 /// Without this, `flutter test` renders text and icons with a placeholder test-font (solid boxes instead of
-/// glyphs) instead of the "Roboto" material design uses and the "MaterialIcons"-font every `Icons.*` uses. That
+/// glyphs) instead of the "Roboto" Material Design uses and the "MaterialIcons"-font every `Icons.*` uses. That
 /// would make the baseline-images of the visual-regression-tests (see "test/visual_regression") - which are also
 /// the example-pictures of the readme - show boxes instead of readable text and a readable dropdown-arrow, so both
 /// fonts are loaded here once for the whole test-run.
