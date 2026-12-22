@@ -1,6 +1,6 @@
 name: mat_culture_selector
 description: "A flutter-widget which lets the user choose a culture from a configurable list of cultures, based on Material Design."
-version: 3.0.3
+version: 4.0.0
 repository: https://github.com/anionDevelopment/CommonUIComponents
 homepage: https://github.com/anionDevelopment/CommonUIComponents
 issue_tracker: https://github.com/anionDevelopment/CommonUIComponents/issues
@@ -12,12 +12,17 @@ topics:
   - dropdown
 
 environment:
-  sdk: ^3.8.0
-  flutter: ">=3.32.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  # The material-design-widgets the widget is built on. They are used from this package and not from
+  # "package:flutter/material.dart" of the Flutter-SDK, because the material-library was moved out of the SDK into
+  # this package; the two are separate copies whose types (Theme, ThemeMode, MaterialApp, ...) do not mix, so an
+  # application which uses this widget has to use material_ui as well.
+  material_ui: 1.13.0
   # Generates MatCultureSelectorLocalizations (see l10n.yaml), which translates the default-texts of the widget. "intl" is used by the
   # generated code; it is pinned to exactly the version which flutter_localizations of the used Flutter-SDK requires.
   flutter_localizations:

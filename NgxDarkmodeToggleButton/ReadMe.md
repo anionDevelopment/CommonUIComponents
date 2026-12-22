@@ -189,6 +189,12 @@ The repository contains a small demo-application which shows the component (it i
 It is started with `task rdngxdarkmode` and it is also what the visual-regression-tests take their screenshots of.
 After an intended change of the appearance the baseline-screenshots are regenerated with `task uvrb`.
 
+## Further information
+
+- The reference of this codeunit is documented in [index.md](./Other/Reference/ReferenceContent/index.md).
+- Which requirements have to be fulfilled to run the scripts of this codeunit is documented in [Hints.md](./Other/Reference/ReferenceContent/Hints.md).
+- How this codeunit is built is documented in [HowToBuild.md](./Other/Reference/ReferenceContent/HowToBuild.md).
+
 ## License
 
 See `License.txt`.

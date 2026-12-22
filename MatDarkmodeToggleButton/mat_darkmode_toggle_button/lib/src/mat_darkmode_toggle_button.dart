@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../l10n/mat_darkmode_toggle_button_localizations.dart';
 import 'mat_darkmode_controller.dart';

@@ -21,4 +21,10 @@ nullable-getter: false
 # Every generated localization-file starts with this comment, which takes it out of the test-coverage of the codeunit
 # ("flutter test --coverage" honors it). Those files are generated and hold one getter per translatable text for every
 # language, so their lines would decide the coverage of the codeunit instead of the code which is really written here.
-header: "// coverage:ignore-file"
+# The second line of the header suppresses the deprecation-info of the analyzer about GlobalMaterialLocalizations and
+# GlobalCupertinoLocalizations: "flutter gen-l10n" (Flutter 3.50.1) still generates the list "localizationsDelegates"
+# with those classes from flutter_localizations, which are deprecated since material_ui and cupertino_ui were moved out
+# of the SDK. The generated file cannot be changed by hand, so the deprecation has to be fixed in the template of
+# "flutter gen-l10n" in the Flutter-SDK. Applications which use material_ui register the delegates of material_ui
+# themselves (see ReadMe.md, section "Translations").
+header: "// coverage:ignore-file\n// ignore_for_file: deprecated_member_use"
